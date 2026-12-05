@@ -1,221 +1,344 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Centaur Studios — Independent app and web studio</title>
-<meta name="description" content="Centaur Studios is an independent studio that designs, builds and maintains mobile apps and web platforms for iOS, Android and the web.">
-<meta name="author" content="Centaur Studios">
-<meta name="theme-color" content="#14181d">
-<meta name="page-type" content="software">
-<meta name="site-kind" content="software">
-
-<meta property="og:title" content="Centaur Studios — Independent app and web studio">
-<meta property="og:description" content="We design, build and maintain mobile apps and web platforms for iOS, Android and the web.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Centaur Studios: Python automation and chatbots for small teams</title>
+<meta name="description" content="Centaur Studios builds Excel automation, Telegram and WhatsApp bots and Python scripts, plus its own mobile apps. Working examples are on GitHub.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://centaurstudios.online/">
-<meta property="og:image" content="https://centaurstudios.online/assets/images/logo.png">
+<meta property="og:title" content="Centaur Studios: Python automation and chatbots for small teams">
+<meta property="og:description" content="Excel automation, Telegram and WhatsApp bots and Python scripts, with working examples on GitHub.">
+<meta property="og:image" content="https://centaurstudios.online/assets/images/centaur-hero.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Centaur Studios — Independent app and web studio">
-<meta name="twitter:description" content="We design, build and maintain mobile apps and web platforms.">
-<meta name="twitter:image" content="https://centaurstudios.online/assets/images/logo.png">
-
-<link rel="icon" type="image/png" href="assets/images/logo.png">
-<link rel="apple-touch-icon" href="assets/images/logo.png">
+<link rel="icon" href="assets/images/logo.png" type="image/png">
+<meta name="theme-color" content="#12161b">
 <link rel="canonical" href="https://centaurstudios.online/">
-<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/images/centaur-hero.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="css/home.css">
-<script>document.documentElement.classList.add('js');</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Centaur Studios",
-  "url": "https://centaurstudios.online",
-  "logo": "https://centaurstudios.online/assets/images/logo.png",
-  "description": "Independent studio building mobile apps and web platforms.",
-  "foundingDate": "2025",
-  "founder": { "@type": "Person", "name": "Ege Can Bilir" },
-  "email": "support@centaurstudios.online",
-  "sameAs": ["https://github.com/egebilir", "https://www.instagram.com/egebilir/"]
-}
-</script>
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<style>
+@font-face{font-family:"Chivo";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/chivo-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Chivo";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/chivo-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Chivo Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/chivo-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Chivo Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/chivo-mono-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/layout/demo.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>:root {
+  --p-bg:#12161b; --p-surface:#1a2027; --p-ink:#ece9e2; --p-muted:#9aa3ad; --p-accent:#3de3d1; --p-accent-ink:#12161b; --p-action:#3de3d1; --p-action-ink:#12161b;
+  --p-inv-bg:#ece9e2; --p-inv-surface:#dad8d2; --p-inv-ink:#12161b; --p-inv-muted:#5b5d5f; --p-inv-accent:#12161b; --p-inv-accent-ink:#ece9e2; --p-inv-action:#12161b; --p-inv-action-ink:#ece9e2;
+  --font-display:"Chivo", system-ui, sans-serif; --font-text:"Chivo", system-ui, sans-serif; --font-mono:"Chivo Mono", ui-monospace, monospace;
+  --display-weight:400; --display-tracking:-0.03em; --display-tracking-xl:-0.04em; --ly-scale:.96;
+}</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<style>
+  .examples .term { position:absolute; inset:0; background:#0d1014; overflow:hidden; align-content:center; }
+  .examples .panel { position:relative; }
+  .term { font: 400 13px/1.7 var(--font-mono); padding: 18px 20px; color: #cfd6dd; display: grid; align-content: start; gap: 2px; }
+  .term .p { color: #3de3d1; } .term .d { color: #7d8791; } .term .ok { color: #7be0a0; }
+  .hero__art .d-win--dark { background: #0d1014; }
+  .hero__art .ly-piece--main .d-win__body { grid-template-columns: 1fr; min-height: 380px; }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 280px; z-index: 2; }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 250px; } }
+  .hero__art { background: radial-gradient(70% 60% at 18% 12%, #223038, transparent 70%), radial-gradient(60% 50% at 90% 100%, #14312f, transparent 70%), #151b21; }
+  .d-card .d-note__line { display:flex; align-items:center; gap:10px; padding:7px 0; font-size:13px; color:#3d4247; border-top:1px solid rgb(0 0 0 / .06); }
+  .d-card .d-note__line:first-of-type { border-top:0; }
+  .d-card .d-note__line i { width:18px; height:18px; border-radius:50%; flex:none; display:grid; place-items:center; background:#e7f4ec; color:#17673f; font-style:normal; font-size:13px; font-weight:700; }
+  .d-card .d-note__line b { font-weight:500; color:#16181a; }
+  .d-sheet { display:grid; grid-template-columns: 1.4fr .8fr 1fr; font: 400 13px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; }
+  .d-sheet span { padding: 7px 10px; border-top: 1px solid rgb(0 0 0 / .07); } .d-sheet .h { font-weight: 600; background: #eef2ee; border-top: 0; } .d-sheet .r { text-align: right; }
+  .d-sheet .tot { font-weight: 600; background: #e7f4ec; color:#17673f; }
+  .work .panel { --p-h: 260px; }
+  .work .stage > .at-rise { --ax: 24px; --ay: 28px; --fit-max: 340px; }
+  .work > .card { grid-column: 1 / -1; }
+  @media (min-width: 1024px) { .work > .card { grid-column: auto / span 4; } }
+  @media (max-width: 639px) { .work .panel { --p-h: 190px; } .d-sheet span:nth-child(n+10) { display:none; } }
+  .bots .panel { --p-h: 340px; }
+  @media (max-width: 639px) { .bots .panel { --p-h: 220px; } .bots .ui-chat__day { display:none; } }
+  .repo { display:grid; gap:0; }
+  .repo li { display:grid; grid-template-columns: 28px minmax(0,1.1fr) minmax(0,2fr) auto; gap: var(--s-4); align-items:center; padding: var(--s-4) 0; border-top: 1px solid var(--line, rgb(255 255 255 / .1)); }
+  .repo li:last-child { border-bottom: 1px solid var(--line, rgb(255 255 255 / .1)); }
+  .repo code { font-family: var(--font-mono); font-size: 14px; }
+  .repo p { margin:0; color: var(--muted); }
+  @media (max-width: 767px) { .repo li { grid-template-columns: 28px 1fr; } .repo li p { grid-column: 2; } .repo li .link { grid-column: 2; } }
+  .examples .panel { --p-h: 180px; } .examples .card .link { margin-top: var(--s-3); }
+  .examples h3 { display:flex; align-items:center; gap:10px; }
+  .apps > .card { grid-column: 1 / -1; } @media (min-width:1024px){ .apps > .card { grid-column: auto / span 4; } }
+  .apps .panel { --p-h: 260px; display:grid; place-items:center; }
+  .bigtag { margin:0; font: 400 clamp(48px,6vw,96px)/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color:#12161b; }
+  @media (max-width: 639px) { .examples .panel { --p-h: 120px; } .apps .panel { --p-h: 120px; } .bigtag { font-size: 48px; } .work > .card:nth-child(3) { display:none; } }
+  .apps .card .t-small { margin-top: var(--s-3); display:flex; gap: var(--s-5); flex-wrap: wrap; }
+  .steps { counter-reset: s; display:grid; gap: var(--s-5); }
+  .steps li { list-style:none; counter-increment: s; display:grid; grid-template-columns: 48px 1fr; gap: var(--s-4); }
+  .steps li::before { content: counter(s, decimal-leading-zero); font: 400 14px/1.8 var(--font-mono); color: var(--accent); }
+  .steps h3 { margin:0 0 4px; } .steps p { margin:0; }
+  .panel, .panel--inset { background: radial-gradient(80% 70% at 20% 0%, #e9f6f3, transparent 70%), #b9ddd6 !important; }
+  .menu-card .panel { background:#0d1014 !important; }
+  @media (max-width: 639px) { .hero__proof { display:none; } }
+  @media (max-width: 420px) { .nav__actions .btn { display:none; } .nav__logo { font-size: 17px; } }
+</style>
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Centaur Studios">
-      <img src="assets/images/logo.png" alt="" width="34" height="34">
-      <span>Centaur Studios</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#services" data-i18n="nav.services">Services</a>
-      <a href="#process" data-i18n="nav.process">Process</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
-    </nav>
-    <div class="nav-end">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">C</span>Centaur Studios</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#work">Automation <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3"><p class="t-label">Spreadsheets</p>
+              <a href="#work">Excel report merger<span>Many files, one workbook</span></a>
+              <a href="#work">File organizer<span>A messy folder, sorted</span></a></div>
+            <div class="menu-col span-3"><p class="t-label">Chatbots</p>
+              <a href="#bots">Telegram order bot<span>Orders priced from a menu</span></a>
+              <a href="#bots">WhatsApp FAQ bot<span>Answers through Cloud API</span></a></div>
+            <a class="menu-card span-3 start-10" href="#examples">
+              <div class="panel"><div class="term" aria-hidden="true"><span><span class="p">$</span> python merge_reports.py ./sales</span><span class="ok">3 files, 84 rows</span></div></div>
+              <span class="t-card">Four examples on GitHub</span>
+              <span class="t-small muted">Read the code before you hire anyone.</span>
+            </a>
+          </div>
+        </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="#examples">Examples</a></div>
+      <div class="nav__item"><a class="nav__link" href="#apps">Apps</a></div>
+      <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/egebilir/centaurstudios/tree/main/examples">GitHub</a>
+      <a class="btn btn--primary" href="mailto:support@centaurstudios.online?subject=Project%20inquiry">Email a project</a>
     </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
-<main id="main">
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Python automation and chatbots for small teams</h1>
+        <p class="hero__lead">Centaur Studios turns slow spreadsheet chores into one command and puts order and FAQ bots on Telegram and WhatsApp. Four working examples are open on GitHub.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#examples">Browse the examples<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="mailto:support@centaurstudios.online?subject=Project%20inquiry">Email a project</a></div>
+        <p class="hero__proof">Founded 2025. Also ships its own mobile apps.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="A terminal merging three Excel files into one summary workbook, and a bot order confirmation">
+        <div class="ly-piece ly-piece--main d-win d-win--dark" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>excel-report-merger</span></div>
+          <div class="d-win__body"><div class="term">
+            <span class="d">$ ls sales/</span>
+            <span>sales-2025-01.xlsx  sales-2025-02.xlsx  sales-2025-03.xlsx</span>
+            <span>&nbsp;</span>
+            <span><span class="p">$</span> python merge_reports.py sales/</span>
+            <span class="ok">3 files, 84 rows -&gt; sales/summary.xlsx</span>
+            <span>&nbsp;</span>
+            <span class="d"># sheets written</span>
+            <span>All rows &middot; By product &middot; By month</span>
+          </div></div>
+        </div>
+        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
+          <div class="d-card__row"><h5>Telegram order</h5><span class="d-chip" data-step data-step-at="4">Sent</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span><b>2 x latte</b> 7.20</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span><b>1 x croissant</b> 2.90</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span>Total <b>10.10</b>, owner notified</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
 
-<section class="hero" id="top">
-  <div class="hero-art" aria-hidden="true">
-    <img src="assets/images/centaur-hero.webp" alt="" width="1024" height="1024" fetchpriority="high">
-  </div>
-  <div class="wrap">
-    <div class="hero-copy">
-      <p class="eyebrow" data-enter style="--i:0"><b>●</b>&nbsp; <span data-i18n="hero.eyebrow">Independent app &amp; web studio</span></p>
-      <h1 data-enter style="--i:1" data-i18n-html="hero.title">Apps and websites people <em>keep</em> coming back to.</h1>
-      <p class="hero-sub" data-enter style="--i:2" data-i18n="hero.sub">Centaur Studios designs, builds and maintains mobile apps and web platforms, end to end, for iOS, Android and the web.</p>
-      <div class="hero-cta" data-enter style="--i:3">
-        <a class="btn btn-solid" href="mailto:support@centaurstudios.online?subject=Project%20inquiry" data-mail>
-          <span data-i18n="hero.cta1">Start a project</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-line" href="#services" data-i18n="hero.cta2">What we do</a>
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="work-h">Excel chores, done by a script. <span class="muted">Point it at a folder and it runs.</span></h2></div>
+      <div class="grid work">
+        <article class="card card--row">
+          <h3>Merge monthly reports</h3>
+          <p>Reads every .xlsx in a folder and writes All rows, By product and By month sheets.</p>
+          <div class="panel panel--inset" role="img" aria-label="A By product sheet with a total row">
+            <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
+              <div class="d-sheet"><span class="h">Product</span><span class="h r">Qty</span><span class="h r">Amount</span>
+                <span>Espresso</span><span class="r">96</span><span class="r">412.50</span>
+                <span>Latte</span><span class="r">88</span><span class="r">380.80</span>
+                <span>Croissant</span><span class="r">71</span><span class="r">205.90</span>
+                <span class="tot">Total</span><span class="tot r">255</span><span class="tot r">999.20</span></div>
+            </div></div></div>
+          </div>
+        </article>
+        <article class="card card--row">
+          <h3>Check headers before merging</h3>
+          <p>A file missing Date, Product, Quantity or Amount is named in the message, not silently skipped.</p>
+          <div class="panel panel--inset" role="img" aria-label="A warning naming a file with a missing column">
+            <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
+              <div class="d-card__row"><h5>sales-2025-04.xlsx</h5><span class="d-chip d-chip--low">Needs fix</span></div>
+              <p>Missing column: Amount</p>
+              <div class="d-note__line"><i>✓</i><span><b>3 other files</b> read</span></div>
+            </div></div></div>
+          </div>
+        </article>
+        <article class="card card--row">
+          <h3>Sort a messy folder</h3>
+          <p>Moves files into Images, Documents, Spreadsheets, Archives and Installers. Dry run first.</p>
+          <div class="panel panel--inset" role="img" aria-label="A dry run listing files moved into folders">
+            <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
+              <div class="d-card__row"><h5>--dry-run</h5><span class="d-chip">Nothing moved</span></div>
+              <div class="d-note__line"><i>✓</i><span>invoice.pdf -&gt; <b>Documents</b></span></div>
+              <div class="d-note__line"><i>✓</i><span>budget.xlsx -&gt; <b>Spreadsheets</b></span></div>
+              <div class="d-note__line"><i>✓</i><span>photo.jpg -&gt; <b>Images</b></span></div>
+            </div></div></div>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
-  <div class="hero-meta" aria-hidden="true" data-enter style="--i:5">
-    <div class="wrap"><span>iOS · Android · Web</span><span data-i18n="hero.meta">Turkey · Founded 2025</span></div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow reveal" data-i18n="services.eyebrow">What we do</p>
-      <h2 class="serif reveal" style="--i:1" data-i18n-html="services.title">Three things, done <em>properly</em>.</h2>
+  <section class="section" id="bots" aria-labelledby="bots-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="bots-h">Bots your customers already know how to use. <span class="muted">Telegram and WhatsApp, no new app.</span></h2></div>
+      <div class="grid bots">
+        <article class="card card--row card--open span-6">
+          <h3>Take orders in Telegram</h3>
+          <p>Customers pick from a menu, the bot prices the basket and forwards it to the owner.</p>
+          <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px;--ay-sm:16px" data-ui-loop>
+            <div class="ui ui-panel ui-chat" data-ui="chat">
+              <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Cafe order bot</div><span class="ui-chat__online">Online</span><span class="ui-spacer"></span></div>
+              <div class="ui-chat__body">
+                <div class="ui-chat__day">Today, 9:41</div>
+                <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">2 lattes and a croissant</span></div>
+                <div class="ui-msg ui-msg--bot" data-chat-a>
+                  <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                  <span class="ui-msg__col">
+                    <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-chat__answer">Got it: 2 x latte 7.20, 1 x croissant 2.90. <b>Total 10.10.</b> Send it?</span>
+                  </span>
+                </div>
+              </div>
+              <div class="ui-chat__input"><span class="ui-chat__ph">Write a message</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            </div>
+          </div></div></div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Answer questions on WhatsApp</h3>
+          <p>A Flask webhook on the WhatsApp Cloud API matches a question to your FAQ and replies.</p>
+          <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px;--ay-sm:16px">
+            <div class="ui ui-panel ui-chat" data-ui="chat">
+              <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Shop FAQ</div><span class="ui-chat__online">Online</span><span class="ui-spacer"></span></div>
+              <div class="ui-chat__body">
+                <div class="ui-chat__day">Today, 14:05</div>
+                <div class="ui-msg ui-msg--me"><span class="ui-msg__text">What time do you open?</span></div>
+                <div class="ui-msg ui-msg--bot">
+                  <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                  <span class="ui-msg__col"><span class="ui-chat__answer">Your own answer goes here, from a plain list of questions you edit in <b>faq.py</b>.</span></span>
+                </div>
+              </div>
+              <div class="ui-chat__input"><span class="ui-chat__ph">Write a message</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            </div>
+          </div></div></div>
+        </article>
+      </div>
     </div>
-    <ol class="rows">
-      <li class="row reveal"><span class="row-n">01</span><h3 data-i18n="services.1.t">Mobile apps</h3><p data-i18n="services.1.d">iOS and Android apps built with React Native and Expo, from the first prototype to the App Store and Google Play release, including subscriptions.</p></li>
-      <li class="row reveal" style="--i:1"><span class="row-n">02</span><h3 data-i18n="services.2.t">Web platforms</h3><p data-i18n="services.2.d">Fast, search-friendly websites and web apps built with Next.js, with a clear content structure and honest analytics.</p></li>
-      <li class="row reveal" style="--i:2"><span class="row-n">03</span><h3 data-i18n="services.3.t">Backends &amp; AI</h3><p data-i18n="services.3.d">Accounts, databases, payments and AI features connected behind the interface, using Supabase, Firebase and current model APIs.</p></li>
-    </ol>
-  </div>
-</section>
+  </section>
 
-<section class="section alt" id="process">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow reveal" data-i18n="process.eyebrow">How a project runs</p>
-      <h2 class="serif reveal" style="--i:1" data-i18n-html="process.title">From brief to launch, <em>in four steps</em>.</h2>
+  <section class="section g2" id="examples" aria-labelledby="ex-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head"><h2 id="ex-h">Four working examples on GitHub. <span class="muted">Each one is adapted to your files and tools.</span></h2></div>
+        <div class="grid examples">
+          <article class="card card--row card--open span-6">
+            <h3><img class="ic ic-20" src="assets/icons/googlesheets.svg" alt=""> excel-report-merger</h3>
+            <p>Merges every monthly .xlsx in a folder into one workbook with totals by product and month.</p>
+            <div class="panel"><div class="term" aria-hidden="true"><span><span class="p">$</span> python merge_reports.py sales/</span><span class="ok">3 files, 84 rows -&gt; summary.xlsx</span></div></div>
+            <a class="link" href="https://github.com/egebilir/centaurstudios/tree/main/examples/excel-report-merger">Read the code</a>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3><img class="ic ic-20" src="assets/icons/python.svg" alt=""> file-organizer</h3>
+            <p>Sorts a messy folder into Images, Documents, Spreadsheets, Archives and Installers.</p>
+            <div class="panel"><div class="term" aria-hidden="true"><span><span class="p">$</span> python organize.py Downloads/ --dry-run</span><span class="ok">Preview only, nothing moved</span></div></div>
+            <a class="link" href="https://github.com/egebilir/centaurstudios/tree/main/examples/file-organizer">Read the code</a>
+          </article>
+        </div>
+      </div>
+      <div class="grid examples">
+          <article class="card card--row card--open span-6">
+            <h3><img class="ic ic-20" src="assets/icons/telegram.svg" alt=""> telegram-order-bot</h3>
+            <p>Takes orders in a chat, prices them from a menu and forwards them to the owner.</p>
+            <div class="panel"><div class="term" aria-hidden="true"><span><span class="p">$</span> python bot.py</span><span class="ok">Bot polling for orders</span></div></div>
+            <a class="link" href="https://github.com/egebilir/centaurstudios/tree/main/examples/telegram-order-bot">Read the code</a>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3><img class="ic ic-20" src="assets/icons/whatsapp.svg" alt=""> whatsapp-faq-bot</h3>
+            <p>Answers common questions on WhatsApp through a Cloud API webhook.</p>
+            <div class="panel"><div class="term" aria-hidden="true"><span><span class="p">$</span> flask --app app run</span><span class="ok">Webhook listening for messages</span></div></div>
+            <a class="link" href="https://github.com/egebilir/centaurstudios/tree/main/examples/whatsapp-faq-bot">Read the code</a>
+          </article>
+      </div>
     </div>
-    <ol class="steps">
-      <li class="step reveal"><h3 data-i18n="process.1.t">Brief</h3><p data-i18n="process.1.d">We agree on the problem, the audience and what “done” looks like.</p></li>
-      <li class="step reveal" style="--i:1"><h3 data-i18n="process.2.t">Prototype</h3><p data-i18n="process.2.d">A working prototype early, so decisions are made on something real.</p></li>
-      <li class="step reveal" style="--i:2"><h3 data-i18n="process.3.t">Build</h3><p data-i18n="process.3.d">Production code in TypeScript, shipped in small steps you can review.</p></li>
-      <li class="step reveal" style="--i:3"><h3 data-i18n="process.4.t">Launch &amp; care</h3><p data-i18n="process.4.d">Store submission, monitoring and updates after release.</p></li>
-    </ol>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="stack" aria-labelledby="stack-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow reveal" data-i18n="stack.eyebrow">Stack</p>
-      <h2 class="serif reveal" id="stack-h" style="--i:1" data-i18n-html="stack.title">The tools we <em>build with</em>.</h2>
+  <section class="section" id="apps" aria-labelledby="apps-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="apps-h">Mobile apps from the same studio. <span class="muted">Built, shipped and maintained.</span></h2></div>
+      <div class="grid apps">
+        <article class="card card--row"><h3>Pusula</h3><p>Quran verses and prayers matched to how you feel.</p>
+          <div class="panel"><p class="bigtag">iOS</p></div>
+          <p class="t-small"><a class="link" href="https://apps.apple.com/tr/app/pusula-quran-verses-prayers/id6786255399">Open on the App Store</a><a class="link" href="pusula/">Read the site</a></p></article>
+        <article class="card card--row"><h3>GrindLog</h3><p>A fitness and workout tracker for iOS.</p>
+          <div class="panel"><p class="bigtag">iOS</p></div>
+          <p class="t-small"><a class="link" href="grindlog/privacy-policy.html">Read the privacy policy</a></p></article>
+        <article class="card card--row"><h3>LoL Trivia</h3><p>A League of Legends trivia game for Android.</p>
+          <div class="panel"><p class="bigtag">Android</p></div>
+          <p class="t-small"><a class="link" href="lol-trivia/privacy-policy.html">Read the privacy policy</a></p></article>
+      </div>
     </div>
-    <ul class="stack reveal">
-      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React Native</li>
-      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 20.084c.043.53.23 1.063.718 1.778.58.849 1.576 1.315 2.303.567.49-.505 5.794-9.776 8.35-13.29a.761.761 0 011.248 0c2.556 3.514 7.86 12.785 8.35 13.29.727.748 1.723.282 2.303-.567.57-.835.728-1.42.728-2.046 0-.426-8.26-15.798-9.092-17.078-.8-1.23-1.044-1.498-2.397-1.542h-1.032c-1.353.044-1.597.311-2.398 1.542C8.267 3.991.33 18.758 0 19.77Z"/></svg>Expo</li>
-      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</li>
-      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>Next.js</li>
-      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>Supabase</li>
-      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"/></svg>Firebase</li>
-      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.3036.3999c-1.5246 0-3.2129.1508-4.303.4136v14.9997c.3083.1722.8432.28 1.5632.28.7404 0 1.2553-.1072 1.5433-.28v-5.2323a14.8588 14.8588 0 0 0 2.121.1512h.3294l2.8604 5.0588c.432.195 1.0288.3024 1.9348.3024.8033 0 1.38-.1104 1.6476-.3024l-3.437-5.8358c1.4195-.8004 2.326-2.2698 2.326-4.4964C10.8894 1.827 8.4232.4 4.3037.4zm15.4543 0c-1.3788 0-2.624.2707-3.6901.7945-2.4552 1.203-3.9609 3.7376-3.9609 7.3627 0 4.8245 2.6552 7.7155 7.1659 7.7155.9 0 1.5868-.3014 2.005.2554.4194.5568-.3582 1.2165-.7746 1.5105-1.6338 1.1544-5.7217-.1024-9.4908-.4804C5.5994 17.015.9264 16.3009.146 19.1928c-.4104 1.5264.1225 2.5013.6421 3.0503 1.044 1.1046 2.882 1.357 4.344 1.357a13.959 13.959 0 0 0 2.0508-.1558 1.311 1.311 0 0 0 1.023-.8063c.1674-.4254.0861-.904-.212-1.2562a1.3464 1.3464 0 0 0-1.2352-.4523c-1.5012.2706-3.6213.8685-4.4343.0105-.2748-.291-.2268-1.0037 0-1.2257.6048-.8748 4.493-.5393 8.4127-.0293 4.329.4344 8.4023 1.8609 10.945.6351.9955-.48 2.318-1.1941 2.318-3.792h-.0012c0-1.1473-.1489-2.274-.4476-3.3797-1.3818.1872-2.4783.2857-3.2883.2941-2.845 0-4.869-1.4484-4.869-5.0963 0-3.648 2.0461-5.1573 5.0179-5.1573 1.2011 0 2.129.2512 3.1405.7336.1062-.9234-.1058-2.1605-.5906-2.8523-.78-.4608-2.0014-.6703-3.2038-.6703zM4.51 3.1889c2.0579 0 3.2108.7111 3.2108 2.4421 0 1.6824-1.0912 2.3554-2.8816 2.3554a10.2838 10.2838 0 0 1-1.7706-.1511V3.3166a7.7782 7.7782 0 0 1 1.4413-.1277z"/></svg>RevenueCat</li>
-    </ul>
-  </div>
-</section>
+  </section>
 
-<section class="section alt" id="about">
-  <div class="wrap about">
-    <div>
-      <p class="eyebrow reveal" data-i18n="about.eyebrow" style="margin-bottom:24px">About</p>
-      <p class="about-lead reveal" style="--i:1" data-i18n="about.lead">I’m Ege Can Bilir, founder of Centaur Studios and an independent app and web developer.</p>
-      <p class="reveal" style="--i:2" data-i18n="about.p">I make mobile apps and web platforms that are not just functional but pleasant to use, and I work directly with every client, with no layers in between.</p>
+  <section class="section" data-moment="letters-assemble" aria-labelledby="stmt-h">
+    <div class="wrap">
+      <h2 class="mo-la__type" id="stmt-h">Small tools that run on their own</h2>
+      <p class="mo-la__sub">A script that saves an hour a week pays for itself quickly. Write what you do by hand today and get a reply with a plan.</p>
     </div>
-    <dl class="facts reveal" style="--i:2">
-      <div><dt data-i18n="about.f1">Founder</dt><dd>Ege Can Bilir</dd></div>
-      <div><dt data-i18n="about.f2">Founded</dt><dd>2025</dd></div>
-      <div><dt data-i18n="about.f3">Based in</dt><dd data-i18n="about.f3v">Turkey</dd></div>
-      <div><dt data-i18n="about.f4">Languages</dt><dd data-i18n="about.f4v">Turkish, English</dd></div>
-    </dl>
-  </div>
-</section>
+  </section>
 
-<section class="section contact" id="contact">
-  <div class="wrap">
-    <p class="eyebrow reveal" data-i18n="contact.eyebrow">Contact</p>
-    <h2 class="serif reveal" style="--i:1; margin-top:20px" data-i18n-html="contact.title">Have a project <em>in mind</em>?</h2>
-    <p class="reveal" style="--i:2; color:var(--muted); margin-top:20px; max-width:52ch" data-i18n="contact.p">Write to us about a custom app, a web platform or a collaboration.</p>
-    <div class="reveal" style="--i:3; margin-top:48px">
-      <a class="mail" href="mailto:support@centaurstudios.online?subject=Project%20inquiry" data-mail>support@centaurstudios.online</a>
+  <section class="section ground-inverse" id="process" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="proc-h">
+    <div class="wrap grid">
+      <div class="section-head span-6"><h2 id="proc-h">How a build goes. <span class="muted">Three steps, no meetings.</span></h2><div class="btn-row"><a class="btn btn--primary" href="mailto:support@centaurstudios.online?subject=Project%20inquiry">Email a project</a></div></div>
+      <ol class="steps span-5 start-8">
+        <li><div><h3>Send a sample</h3><p>A few rows of the spreadsheet or the questions customers ask.</p></div></li>
+        <li><div><h3>Get a plan and a price</h3><p>You see what will be built and what it costs before any work starts.</p></div></li>
+        <li><div><h3>Run it on your files</h3><p>You get the script or bot with a short readme, ready to run.</p></div></li>
+      </ol>
     </div>
-    <div class="links reveal" style="--i:4">
-      <a class="btn btn-line btn-sm" href="https://github.com/egebilir" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-line btn-sm" href="https://www.instagram.com/egebilir/" target="_blank" rel="noopener">Instagram</a>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
 
-<footer class="footer">
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="#top"><img src="assets/images/logo.png" alt="" width="34" height="34"><span style="display:inline">Centaur Studios</span></a>
-        <p data-i18n="foot.tag">Independent app and web studio.</p>
-      </div>
-      <div>
-        <h2 class="foot-h" data-i18n="foot.studio">Studio</h2>
-        <ul>
-          <li><a href="privacy-policy.html" data-i18n="foot.privacy">Privacy Policy</a></li>
-          <li><a href="terms-of-service.html" data-i18n="foot.terms">Terms of Service</a></li>
-          <li><a href="app-ads.txt">app-ads.txt</a></li>
-          <li><a href="pusula/" data-i18n="foot.pusula">Pusula (Turkish site)</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="foot-h" data-i18n="foot.privs">App privacy policies</h2>
-        <ul>
-          <li><a href="grindlog/privacy-policy.html">GrindLog</a></li>
-          <li><a href="reels-carki/privacy-policy.html">Reels Çarkı</a></li>
-          <li><a href="lol-trivia/privacy-policy.html">LoL Trivia</a></li>
-          <li><a href="auraly/privacy-policy.html">Auraly</a></li>
-          <li><a href="slay-or-nay/privacy-policy.html">Slay or Nay</a></li>
-          <li><a href="glow-or-no/privacy-policy.html">Glow or No</a></li>
-          <li><a href="pusula/privacy-policy.html">Pusula</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="foot-h" data-i18n="foot.termsh">App terms</h2>
-        <ul>
-          <li><a href="auraly/terms-of-use.html">Auraly Terms</a></li>
-          <li><a href="auraly/eula.html">Auraly EULA</a></li>
-          <li><a href="slay-or-nay/terms-of-use.html">Slay or Nay Terms</a></li>
-          <li><a href="glow-or-no/terms-of-use.html">Glow or No Terms</a></li>
-          <li><a href="pusula/terms-of-use.html">Pusula Terms</a></li>
-        </ul>
-      </div>
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Email a project</h2><p>Replies go to support@centaurstudios.online.</p></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:support@centaurstudios.online?subject=Project%20inquiry">Email a project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
-    <div class="foot-base"><span data-i18n="foot.copy">© 2026 Centaur Studios. All rights reserved.</span><span>support@centaurstudios.online</span></div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4"><a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">C</span>Centaur Studios</a><p class="footer__lede">Python automation, chatbots and mobile apps.</p></div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Automation</a></li><li><a href="#bots">Chatbots</a></li><li><a href="#examples">Examples</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Apps</h3><ul><li><a href="pusula/">Pusula</a></li><li><a href="grindlog/privacy-policy.html">GrindLog privacy</a></li><li><a href="lol-trivia/privacy-policy.html">LoL Trivia privacy</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/egebilir">GitHub</a></li><li><a href="https://www.instagram.com/egebilir/">Instagram</a></li><li><a href="app-ads.txt">app-ads.txt</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Centaur Studios &nbsp; <a href="privacy-policy.html">Privacy</a> &nbsp; <a href="terms-of-service.html">Terms</a></span></div>
+    </div>
   </div>
 </footer>
-
-<script src="js/home.js" defer></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
