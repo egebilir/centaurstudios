@@ -1,511 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Centaur Studios — We craft premium mobile apps and web experiences. Explore our portfolio of iOS, Android, and web applications.">
-    <meta name="keywords" content="Centaur Studios, mobile apps, iOS apps, Android apps, game development, app development studio">
-    <meta name="author" content="Centaur Studios">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centaur Studios — Independent app and web studio</title>
+<meta name="description" content="Centaur Studios is an independent studio that designs, builds and maintains mobile apps and web platforms for iOS, Android and the web.">
+<meta name="author" content="Centaur Studios">
+<meta name="theme-color" content="#14181d">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Centaur Studios — Crafting Digital Experiences">
-    <meta property="og:description" content="We craft premium mobile apps and web experiences. Explore our portfolio.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://centaurstudios.online">
-    <meta property="og:image" content="https://centaurstudios.online/assets/images/logo.png">
+<meta property="og:title" content="Centaur Studios — Independent app and web studio">
+<meta property="og:description" content="We design, build and maintain mobile apps and web platforms for iOS, Android and the web.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://centaurstudios.online/">
+<meta property="og:image" content="https://centaurstudios.online/assets/images/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Centaur Studios — Independent app and web studio">
+<meta name="twitter:description" content="We design, build and maintain mobile apps and web platforms.">
+<meta name="twitter:image" content="https://centaurstudios.online/assets/images/logo.png">
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Centaur Studios — Crafting Digital Experiences">
-    <meta name="twitter:description" content="We craft premium mobile apps and web experiences.">
+<link rel="icon" type="image/png" href="assets/images/logo.png">
+<link rel="apple-touch-icon" href="assets/images/logo.png">
+<link rel="canonical" href="https://centaurstudios.online/">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/images/centaur-hero.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/home.css">
+<script>document.documentElement.classList.add('js');</script>
 
-    <title>Centaur Studios — Crafting Digital Experiences</title>
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/images/logo.png">
-    <link rel="apple-touch-icon" href="assets/images/logo.png">
-
-    <!-- Canonical -->
-    <link rel="canonical" href="https://centaurstudios.online/">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Centaur Studios",
-        "url": "https://centaurstudios.online",
-        "logo": "https://centaurstudios.online/assets/images/logo.png",
-        "description": "We craft premium mobile apps and web experiences.",
-        "foundingDate": "2025",
-        "sameAs": [
-            "https://github.com/egebilir"
-        ]
-    }
-    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Centaur Studios",
+  "url": "https://centaurstudios.online",
+  "logo": "https://centaurstudios.online/assets/images/logo.png",
+  "description": "Independent studio building mobile apps and web platforms.",
+  "founder": { "@type": "Person", "name": "Ege Can Bilir" },
+  "email": "support@centaurstudios.online",
+  "sameAs": ["https://github.com/egebilir", "https://www.instagram.com/egebilir/"]
+}
+</script>
 </head>
 <body>
-    <!-- Star Field Canvas -->
-    <canvas class="stars-canvas" id="starsCanvas"></canvas>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-    <!-- Navigation -->
-    <nav class="nav" id="mainNav">
-        <div class="container nav-inner">
-            <a href="#" class="nav-logo" id="navLogo">
-                <img src="assets/images/logo.png" alt="Centaur Studios Logo">
-                <span>Centaur Studios</span>
-            </a>
-            <div class="nav-links" id="navLinks">
-                <a href="#products" id="navProducts" data-i18n="nav.products">Products</a>
-                <a href="#about" id="navAbout" data-i18n="nav.about">About</a>
-                <a href="#contact" id="navContact" data-i18n="nav.contact">Contact</a>
-                <a href="privacy-policy.html" id="navPrivacy" data-i18n="nav.privacy">Privacy</a>
-            </div>
-            <!-- Language Switcher -->
-            <div class="lang-switcher" id="langSwitcher">
-                <button class="lang-btn active" data-lang="en" id="langEn" aria-label="English">
-                    <svg class="lang-flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40" stroke="#C8102E" stroke-width="4" clip-path="polygon(30 20,60 40,60 30)"/><path d="M60 0L0 40" stroke="#C8102E" stroke-width="4" clip-path="polygon(30 20,0 10,0 0)"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="6"/></svg>
-                </button>
-                <button class="lang-btn" data-lang="tr" id="langTr" aria-label="Türkçe">
-                    <svg class="lang-flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#E30A17"/><circle cx="23" cy="20" r="10" fill="#fff"/><circle cx="26" cy="20" r="8" fill="#E30A17"/><polygon points="35,20 30.7,22.4 31.5,17.6 28,15 32.8,14.8 35,10 37.2,14.8 42,15 38.5,17.6 39.3,22.4" fill="#fff" transform="scale(0.6) translate(22,13)"/></svg>
-                </button>
-            </div>
-            <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Centaur Studios">
+      <img src="assets/images/logo.png" alt="" width="34" height="34">
+      <span>Centaur Studios</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+      </div>
+    </div>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-content">
-            <img src="assets/images/logo.png" alt="Centaur Studios" class="hero-logo reveal">
-            <h1 class="hero-title reveal reveal-delay-1">
-                <span data-i18n="hero.title_before">Crafting </span><span class="gradient-text" data-i18n="hero.title_gradient">Digital Experiences</span>
-            </h1>
-            <p class="hero-subtitle reveal reveal-delay-2" data-i18n="hero.subtitle">
-                We build premium mobile apps and web experiences that people love to use. 
-                From fitness tracking to gaming — we push the boundaries of what's possible.
-            </p>
-            <div class="hero-cta-group reveal reveal-delay-3">
-                <a href="#products" class="btn btn-primary" id="heroExploreBtn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                    <span data-i18n="hero.cta_explore">Explore Our Work</span>
-                </a>
-                <a href="#contact" class="btn btn-secondary" id="heroContactBtn">
-                    <span data-i18n="hero.cta_contact">Get in Touch</span>
-                </a>
-            </div>
-        </div>
-    </section>
+<main id="main">
 
-    <!-- Products Section -->
-    <section class="section" id="products">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge reveal" data-i18n="products.badge">🚀 Our Products</div>
-                <h2 class="section-title reveal reveal-delay-1" data-i18n="products.title">Apps & Platforms We've Built</h2>
-                <p class="section-description reveal reveal-delay-2" data-i18n="products.description">
-                    Each product is crafted with attention to detail, performance, and user delight.
-                </p>
-            </div>
+<section class="hero" id="top">
+  <div class="hero-art" aria-hidden="true">
+    <img src="assets/images/centaur-hero.webp" alt="" width="1024" height="1024" fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow" data-enter style="--i:0"><b>●</b>&nbsp; <span data-i18n="hero.eyebrow">Independent app &amp; web studio</span></p>
+      <h1 data-enter style="--i:1" data-i18n-html="hero.title">Apps and websites people <em>keep</em> coming back to.</h1>
+      <p class="hero-sub" data-enter style="--i:2" data-i18n="hero.sub">Centaur Studios designs, builds and maintains mobile apps and web platforms, end to end, for iOS, Android and the web.</p>
+      <div class="hero-cta" data-enter style="--i:3">
+        <a class="btn btn-solid" href="mailto:support@centaurstudios.online?subject=Project%20inquiry" data-mail>
+          <span data-i18n="hero.cta1">Start a project</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-line" href="#services" data-i18n="hero.cta2">What we do</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-meta" aria-hidden="true" data-enter style="--i:5">
+    <div class="wrap"><span>iOS · Android · Web</span><span data-i18n="hero.meta">Turkey · Founded 2026</span></div>
+  </div>
+</section>
 
-            <div class="products-grid">
-                <!-- GrindLog -->
-                <div class="product-card reveal" data-accent="purple" id="cardGrindlog">
-                    <div class="card-header">
-                        <img class="card-icon-img" src="assets/images/apps/grindlog.png" alt="GrindLog">
-                        <div class="card-meta">
-                            <h3 class="card-title">GrindLog</h3>
-                            <div class="card-platform">
-                                <span class="platform-dot ios"></span>
-                                <span data-i18n="products.grindlog.platform">iOS — App Store</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="card-description" data-i18n="products.grindlog.desc">
-                        The smartest way to reach your fitness goals. Track your workouts, 
-                        monitor your progress with detailed analytics, earn badges, and stay 
-                        motivated with a gamified experience.
-                    </p>
-                    <div class="card-features">
-                        <span class="feature-tag" data-i18n="products.grindlog.f1">Workout Tracking</span>
-                        <span class="feature-tag" data-i18n="products.grindlog.f2">Analytics</span>
-                        <span class="feature-tag" data-i18n="products.grindlog.f3">Gamification</span>
-                        <span class="feature-tag" data-i18n="products.grindlog.f4">PRO Subscription</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://apps.apple.com/us/app/grindlog-workout-tracker/id6760936151" class="store-badge" id="grindlogStoreLink" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                            App Store
-                        </a>
-                    </div>
-                </div>
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal" data-i18n="services.eyebrow">What we do</p>
+      <h2 class="serif reveal" style="--i:1" data-i18n-html="services.title">Three things, done <em>properly</em>.</h2>
+    </div>
+    <ol class="rows">
+      <li class="row reveal"><span class="row-n">01</span><h3 data-i18n="services.1.t">Mobile apps</h3><p data-i18n="services.1.d">iOS and Android apps built with React Native and Expo, from the first prototype to the App Store and Google Play release, including subscriptions.</p></li>
+      <li class="row reveal" style="--i:1"><span class="row-n">02</span><h3 data-i18n="services.2.t">Web platforms</h3><p data-i18n="services.2.d">Fast, search-friendly websites and web apps built with Next.js, with a clear content structure and honest analytics.</p></li>
+      <li class="row reveal" style="--i:2"><span class="row-n">03</span><h3 data-i18n="services.3.t">Backends &amp; AI</h3><p data-i18n="services.3.d">Accounts, databases, payments and AI features connected behind the interface, using Supabase, Firebase and current model APIs.</p></li>
+    </ol>
+  </div>
+</section>
 
-                <!-- Reels Çarkı -->
-                <div class="product-card reveal reveal-delay-1" data-accent="cyan" id="cardReelsCarki">
-                    <div class="card-header">
-                        <img class="card-icon-img" src="assets/images/apps/reels-carki.png" alt="Reels Çarkı">
-                        <div class="card-meta">
-                            <h3 class="card-title">Reels Çarkı</h3>
-                            <div class="card-platform">
-                                <span class="platform-dot android"></span>
-                                <span data-i18n="products.reels.platform">Android — Google Play</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="card-description" data-i18n="products.reels.desc">
-                        Can't decide what to watch? Spin the wheel and let fate decide! 
-                        A fun, engaging way to discover your next favorite content 
-                        with a beautifully animated spin wheel.
-                    </p>
-                    <div class="card-features">
-                        <span class="feature-tag" data-i18n="products.reels.f1">Spin Wheel</span>
-                        <span class="feature-tag" data-i18n="products.reels.f2">Entertainment</span>
-                        <span class="feature-tag" data-i18n="products.reels.f3">Customizable</span>
-                        <span class="feature-tag" data-i18n="products.reels.f4">Fun</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://play.google.com/store/apps/details?id=com.ege.reelscarki" class="store-badge" id="reelsCarkiStoreLink" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.5,12.92 20.16,13.19L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
-                            Google Play
-                        </a>
-                    </div>
-                </div>
+<section class="section alt" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal" data-i18n="process.eyebrow">How a project runs</p>
+      <h2 class="serif reveal" style="--i:1" data-i18n-html="process.title">From brief to launch, <em>in four steps</em>.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><h3 data-i18n="process.1.t">Brief</h3><p data-i18n="process.1.d">We agree on the problem, the audience and what “done” looks like.</p></li>
+      <li class="step reveal" style="--i:1"><h3 data-i18n="process.2.t">Prototype</h3><p data-i18n="process.2.d">A working prototype early, so decisions are made on something real.</p></li>
+      <li class="step reveal" style="--i:2"><h3 data-i18n="process.3.t">Build</h3><p data-i18n="process.3.d">Production code in TypeScript, shipped in small steps you can review.</p></li>
+      <li class="step reveal" style="--i:3"><h3 data-i18n="process.4.t">Launch &amp; care</h3><p data-i18n="process.4.d">Store submission, monitoring and updates after release.</p></li>
+    </ol>
+  </div>
+</section>
 
-                <!-- LoL Trivia -->
-                <div class="product-card reveal reveal-delay-2" data-accent="gold" id="cardLolTrivia">
-                    <div class="card-header">
-                        <img class="card-icon-img" src="assets/images/apps/guess-champion.png" alt="Guess The Champion">
-                        <div class="card-meta">
-                            <h3 class="card-title">Guess The Champion</h3>
-                            <div class="card-platform">
-                                <span class="platform-dot android"></span>
-                                <span data-i18n="products.lol.platform">Android — Google Play</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="card-description" data-i18n="products.lol.desc">
-                        Think you know League of Legends? Test your knowledge with hundreds 
-                        of challenging trivia questions. Multiple game modes including 
-                        Time Attack with dynamic difficulty.
-                    </p>
-                    <div class="card-features">
-                        <span class="feature-tag">League of Legends</span>
-                        <span class="feature-tag" data-i18n="products.lol.f2">Trivia</span>
-                        <span class="feature-tag" data-i18n="products.lol.f3">Time Attack</span>
-                        <span class="feature-tag" data-i18n="products.lol.f4">Leaderboards</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://play.google.com/store/apps/details?id=com.egeknows.championguesslol" class="store-badge" id="lolTriviaStoreLink" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.5,12.92 20.16,13.19L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
-                            Google Play
-                        </a>
-                    </div>
-                </div>
+<section class="section" id="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal" data-i18n="stack.eyebrow">Stack</p>
+      <h2 class="serif reveal" id="stack-h" style="--i:1" data-i18n-html="stack.title">The tools we <em>build with</em>.</h2>
+    </div>
+    <ul class="stack reveal">
+      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React Native</li>
+      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 20.084c.043.53.23 1.063.718 1.778.58.849 1.576 1.315 2.303.567.49-.505 5.794-9.776 8.35-13.29a.761.761 0 011.248 0c2.556 3.514 7.86 12.785 8.35 13.29.727.748 1.723.282 2.303-.567.57-.835.728-1.42.728-2.046 0-.426-8.26-15.798-9.092-17.078-.8-1.23-1.044-1.498-2.397-1.542h-1.032c-1.353.044-1.597.311-2.398 1.542C8.267 3.991.33 18.758 0 19.77Z"/></svg>Expo</li>
+      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</li>
+      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>Next.js</li>
+      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>Supabase</li>
+      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"/></svg>Firebase</li>
+      <li><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.3036.3999c-1.5246 0-3.2129.1508-4.303.4136v14.9997c.3083.1722.8432.28 1.5632.28.7404 0 1.2553-.1072 1.5433-.28v-5.2323a14.8588 14.8588 0 0 0 2.121.1512h.3294l2.8604 5.0588c.432.195 1.0288.3024 1.9348.3024.8033 0 1.38-.1104 1.6476-.3024l-3.437-5.8358c1.4195-.8004 2.326-2.2698 2.326-4.4964C10.8894 1.827 8.4232.4 4.3037.4zm15.4543 0c-1.3788 0-2.624.2707-3.6901.7945-2.4552 1.203-3.9609 3.7376-3.9609 7.3627 0 4.8245 2.6552 7.7155 7.1659 7.7155.9 0 1.5868-.3014 2.005.2554.4194.5568-.3582 1.2165-.7746 1.5105-1.6338 1.1544-5.7217-.1024-9.4908-.4804C5.5994 17.015.9264 16.3009.146 19.1928c-.4104 1.5264.1225 2.5013.6421 3.0503 1.044 1.1046 2.882 1.357 4.344 1.357a13.959 13.959 0 0 0 2.0508-.1558 1.311 1.311 0 0 0 1.023-.8063c.1674-.4254.0861-.904-.212-1.2562a1.3464 1.3464 0 0 0-1.2352-.4523c-1.5012.2706-3.6213.8685-4.4343.0105-.2748-.291-.2268-1.0037 0-1.2257.6048-.8748 4.493-.5393 8.4127-.0293 4.329.4344 8.4023 1.8609 10.945.6351.9955-.48 2.318-1.1941 2.318-3.792h-.0012c0-1.1473-.1489-2.274-.4476-3.3797-1.3818.1872-2.4783.2857-3.2883.2941-2.845 0-4.869-1.4484-4.869-5.0963 0-3.648 2.0461-5.1573 5.0179-5.1573 1.2011 0 2.129.2512 3.1405.7336.1062-.9234-.1058-2.1605-.5906-2.8523-.78-.4608-2.0014-.6703-3.2038-.6703zM4.51 3.1889c2.0579 0 3.2108.7111 3.2108 2.4421 0 1.6824-1.0912 2.3554-2.8816 2.3554a10.2838 10.2838 0 0 1-1.7706-.1511V3.3166a7.7782 7.7782 0 0 1 1.4413-.1277z"/></svg>RevenueCat</li>
+    </ul>
+  </div>
+</section>
 
-                <!-- Auraly -->
-                <div class="product-card reveal reveal-delay-3" data-accent="pink" id="cardAuraly">
-                    <div class="card-header">
-                        <img class="card-icon-img" src="auraly/icon.png" alt="Auraly">
-                        <div class="card-meta">
-                            <h3 class="card-title">Auraly</h3>
-                            <div class="card-platform">
-                                <span class="platform-dot ios"></span>
-                                <span data-i18n="products.auraly.platform">iOS — App Store</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="card-description" data-i18n="products.auraly.desc">
-                        The ultimate companion app for couples. Share dreams, exchange love notes, 
-                        track moods, build a memory wall with photos, and grow closer together 
-                        with daily questions and shared goals.
-                    </p>
-                    <div class="card-features">
-                        <span class="feature-tag" data-i18n="products.auraly.f1">Couple Pairing</span>
-                        <span class="feature-tag" data-i18n="products.auraly.f2">Memory Wall</span>
-                        <span class="feature-tag" data-i18n="products.auraly.f3">Love Notes</span>
-                        <span class="feature-tag" data-i18n="products.auraly.f4">Daily Questions</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://apps.apple.com/us/app/auraly-couple-goals-dreams/id6761845846" class="store-badge" id="auralyStoreLink" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                            App Store
-                        </a>
-                    </div>
-                </div>
+<section class="section alt" id="about">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow reveal" data-i18n="about.eyebrow" style="margin-bottom:24px">About</p>
+      <p class="about-lead reveal" style="--i:1" data-i18n="about.lead">I’m Ege Can Bilir, founder of Centaur Studios and an independent app and web developer.</p>
+      <p class="reveal" style="--i:2" data-i18n="about.p">I make mobile apps and web platforms that are not just functional but pleasant to use, and I work directly with every client, with no layers in between.</p>
+    </div>
+    <dl class="facts reveal" style="--i:2">
+      <div><dt data-i18n="about.f1">Founder</dt><dd>Ege Can Bilir</dd></div>
+      <div><dt data-i18n="about.f2">Founded</dt><dd>2026</dd></div>
+      <div><dt data-i18n="about.f3">Based in</dt><dd data-i18n="about.f3v">Turkey</dd></div>
+      <div><dt data-i18n="about.f4">Languages</dt><dd data-i18n="about.f4v">Turkish, English</dd></div>
+    </dl>
+  </div>
+</section>
 
-                <!-- Pusula -->
-                <div class="product-card reveal reveal-delay-3" data-accent="green" id="cardPusula">
-                    <div class="card-header">
-                        <img class="card-icon-img" src="assets/images/apps/pusula.png" alt="Pusula">
-                        <div class="card-meta">
-                            <h3 class="card-title">Pusula: Kuran, Dua ve Ayet</h3>
-                            <div class="card-platform">
-                                <span class="platform-dot green"></span>
-                                <span data-i18n="products.pusula.platform">iOS & Android</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="card-description" data-i18n="products.pusula.desc">
-                        A spiritual companion app offering personalized Qur'anic verses, dua generation, and an AI-powered spiritual guide to support your daily journey.
-                    </p>
-                    <div class="card-features">
-                        <span class="feature-tag" data-i18n="products.pusula.f1">AI Guide</span>
-                        <span class="feature-tag" data-i18n="products.pusula.f2">Qur'an Verses</span>
-                        <span class="feature-tag" data-i18n="products.pusula.f3">Duas</span>
-                        <span class="feature-tag" data-i18n="products.pusula.f4">Spiritual Journey</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="pusula/" class="store-badge" id="pusulaLearnMoreLink">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            <span data-i18n="products.pusula.cta">Learn More</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-i18n="contact.eyebrow">Contact</p>
+    <h2 class="serif reveal" style="--i:1; margin-top:20px" data-i18n-html="contact.title">Have a project <em>in mind</em>?</h2>
+    <p class="reveal" style="--i:2; color:var(--muted); margin-top:20px; max-width:52ch" data-i18n="contact.p">Write to us about a custom app, a web platform or a collaboration.</p>
+    <div class="reveal" style="--i:3; margin-top:48px">
+      <a class="mail" href="mailto:support@centaurstudios.online?subject=Project%20inquiry" data-mail>support@centaurstudios.online</a>
+    </div>
+    <div class="links reveal" style="--i:4">
+      <a class="btn btn-line btn-sm" href="https://github.com/egebilir" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-line btn-sm" href="https://www.instagram.com/egebilir/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
 
-            <!-- QuizBall Web Showcase -->
-            <div class="web-showcase reveal" id="cardQuizball" style="margin-top: 28px;">
-                <div class="web-showcase-content">
-                    <div class="web-showcase-info">
-                        <div class="card-header">
-                            <img class="card-icon-img" src="assets/images/apps/quizbol.png" alt="Quizbol">
-                            <div class="card-meta">
-                                <h3 class="card-title">Quizbol</h3>
-                                <div class="card-platform">
-                                    <span class="platform-dot web"></span>
-                                    <span data-i18n="products.quizball.platform">Web Platform</span>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="card-description" data-i18n="products.quizball.desc">
-                            The ultimate football trivia platform. Thousands of questions about 
-                            teams, players, and football history. Beautiful UI, SEO-optimized, 
-                            and built with Next.js for blazing-fast performance.
-                        </p>
-                        <div class="card-features">
-                            <span class="feature-tag" data-i18n="products.quizball.f1">Football Trivia</span>
-                            <span class="feature-tag">Next.js</span>
-                            <span class="feature-tag" data-i18n="products.quizball.f3">SEO Optimized</span>
-                            <span class="feature-tag" data-i18n="products.quizball.f4">Responsive</span>
-                        </div>
-                        <div class="card-actions" style="margin-top: 8px;">
-                            <a href="https://quizbol.com" class="store-badge" id="quizballLink" target="_blank" rel="noopener">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                                <span data-i18n="products.quizball.cta">Visit Website</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="web-showcase-visual">
-                        <div class="browser-mockup">
-                            <div class="browser-bar">
-                                <span class="browser-dot"></span>
-                                <span class="browser-dot"></span>
-                                <span class="browser-dot"></span>
-                                <span class="browser-url">quizbol.com</span>
-                            </div>
-                            <div class="browser-content browser-content-preview">
-                                <a href="https://quizbol.com" target="_blank" rel="noopener">
-                                    <img src="assets/images/quizbol-preview.png" alt="Quizbol - Futbol Quiz Platformu" loading="lazy">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+</main>
 
-    <!-- About Section -->
-    <section class="section" id="about">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge reveal" data-i18n="about.badge">✨ About Us</div>
-                <h2 class="section-title reveal reveal-delay-1" data-i18n="about.title">Built with Passion</h2>
-            </div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><img src="assets/images/logo.png" alt="" width="34" height="34"><span style="display:inline">Centaur Studios</span></a>
+        <p data-i18n="foot.tag">Independent app and web studio.</p>
+      </div>
+      <div>
+        <h2 class="foot-h" data-i18n="foot.studio">Studio</h2>
+        <ul>
+          <li><a href="privacy-policy.html" data-i18n="foot.privacy">Privacy Policy</a></li>
+          <li><a href="terms-of-service.html" data-i18n="foot.terms">Terms of Service</a></li>
+          <li><a href="app-ads.txt">app-ads.txt</a></li>
+          <li><a href="pusula/" data-i18n="foot.pusula">Pusula (Turkish site)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h" data-i18n="foot.privs">App privacy policies</h2>
+        <ul>
+          <li><a href="grindlog/privacy-policy.html">GrindLog</a></li>
+          <li><a href="reels-carki/privacy-policy.html">Reels Çarkı</a></li>
+          <li><a href="lol-trivia/privacy-policy.html">LoL Trivia</a></li>
+          <li><a href="auraly/privacy-policy.html">Auraly</a></li>
+          <li><a href="slay-or-nay/privacy-policy.html">Slay or Nay</a></li>
+          <li><a href="glow-or-no/privacy-policy.html">Glow or No</a></li>
+          <li><a href="pusula/privacy-policy.html">Pusula</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h" data-i18n="foot.termsh">App terms</h2>
+        <ul>
+          <li><a href="auraly/terms-of-use.html">Auraly Terms</a></li>
+          <li><a href="auraly/eula.html">Auraly EULA</a></li>
+          <li><a href="slay-or-nay/terms-of-use.html">Slay or Nay Terms</a></li>
+          <li><a href="glow-or-no/terms-of-use.html">Glow or No Terms</a></li>
+          <li><a href="pusula/terms-of-use.html">Pusula Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base"><span data-i18n="foot.copy">© 2026 Centaur Studios. All rights reserved.</span><span>support@centaurstudios.online</span></div>
+  </div>
+</footer>
 
-            <div class="about-grid">
-                <div class="about-text reveal">
-                    <h3 data-i18n="about.heading">Who We Are</h3>
-                    <p data-i18n="about.p1">
-                        Centaur Studios is an independent development studio focused on creating 
-                        engaging mobile applications and web platforms. We believe in building products 
-                        that are not just functional, but genuinely delightful to use.
-                    </p>
-                    <p data-i18n="about.p2">
-                        From fitness apps that keep you motivated, to trivia games that challenge 
-                        your mind — every product we ship is crafted with care, attention to detail, 
-                        and a deep understanding of what users want.
-                    </p>
-                    <p data-i18n="about.p3">
-                        We work across iOS, Android, and the web, using modern technologies like 
-                        React Native, Next.js, and Expo to deliver cross-platform excellence.
-                    </p>
-                </div>
-                <div class="stats-grid reveal reveal-delay-1">
-                    <div class="stat-card">
-                        <div class="stat-number purple">5</div>
-                        <div class="stat-label" data-i18n="about.stat_products">Products</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number cyan">3</div>
-                        <div class="stat-label" data-i18n="about.stat_platforms">Platforms</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number gold" data-no-count>2026</div>
-                        <div class="stat-label" data-i18n="about.stat_founded">Founded</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number green">∞</div>
-                        <div class="stat-label" data-i18n="about.stat_passion">Passion</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section" id="contact">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge reveal" data-i18n="contact.badge">📬 Contact</div>
-                <h2 class="section-title reveal reveal-delay-1" data-i18n="contact.title">Get in Touch</h2>
-                <p class="section-description reveal reveal-delay-2" data-i18n="contact.description">
-                    Have a question, suggestion, or just want to say hello? We'd love to hear from you.
-                </p>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-info reveal">
-                    <h3 data-i18n="contact.heading">Reach Out to Us</h3>
-                    <p data-i18n="contact.text">
-                        Whether you have feedback about our apps, want to collaborate, 
-                        or have a business inquiry — don't hesitate to reach out.
-                    </p>
-                    <div class="contact-channels">
-                        <a href="mailto:support@centaurstudios.online" class="contact-channel" id="contactEmail">
-                            <div class="channel-icon email-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                            </div>
-                            <div>
-                                <div class="channel-label">Email</div>
-                                <div class="channel-value">support@centaurstudios.online</div>
-                            </div>
-                        </a>
-                        <a href="https://github.com/egebilir" class="contact-channel" id="contactGithub" target="_blank" rel="noopener">
-                            <div class="channel-icon github-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                            </div>
-                            <div>
-                                <div class="channel-label">GitHub</div>
-                                <div class="channel-value">github.com/egebilir</div>
-                            </div>
-                        </a>
-                        <a href="https://www.instagram.com/egebilir/" class="contact-channel" id="contactInstagram" target="_blank" rel="noopener">
-                            <div class="channel-icon instagram-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                            </div>
-                            <div>
-                                <div class="channel-label">Instagram</div>
-                                <div class="channel-value">@egebilir</div>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-                <form class="contact-form reveal reveal-delay-1" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-                    <div class="form-group">
-                        <label for="contactName" data-i18n="contact.form_name">Name</label>
-                        <input type="text" id="contactName" name="name" data-i18n-placeholder="contact.form_name_ph" placeholder="Your name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="contactEmailInput" data-i18n="contact.form_email">Email</label>
-                        <input type="email" id="contactEmailInput" name="email" placeholder="your@email.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="contactMessage" data-i18n="contact.form_message">Message</label>
-                        <textarea id="contactMessage" name="message" data-i18n-placeholder="contact.form_message_ph" placeholder="Your message..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn-submit" id="contactSubmitBtn" data-i18n="contact.form_submit">
-                        Send Message →
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer" id="footer">
-        <div class="container">
-            <div class="footer-inner">
-                <div class="footer-brand">
-                    <div class="nav-logo">
-                        <img src="assets/images/logo.png" alt="Centaur Studios">
-                        <span>Centaur Studios</span>
-                    </div>
-                    <p data-i18n="footer.description">Crafting digital experiences that people love. Independent studio building premium apps and web platforms.</p>
-                </div>
-                <div class="footer-links-group">
-                    <div class="footer-col">
-                        <h4 data-i18n="footer.products">Products</h4>
-                        <ul>
-                            <li><a href="#cardGrindlog">GrindLog</a></li>
-                            <li><a href="#cardReelsCarki">Reels Çarkı</a></li>
-                            <li><a href="#cardLolTrivia">Guess The Champion</a></li>
-                            <li><a href="#cardAuraly">Auraly</a></li>
-                            <li><a href="#cardPusula">Pusula</a></li>
-                            <li><a href="#cardQuizball">Quizbol</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h4 data-i18n="footer.legal">Legal</h4>
-                        <ul>
-                            <li><a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
-                            <li><a href="terms-of-service.html" data-i18n="footer.terms">Terms of Service</a></li>
-                            <li><a href="app-ads.txt">app-ads.txt</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h4 data-i18n="footer.app_privacy">App Privacy</h4>
-                        <ul>
-                            <li><a href="grindlog/privacy-policy.html" data-i18n="footer.grindlog_privacy">GrindLog Privacy</a></li>
-                            <li><a href="reels-carki/privacy-policy.html" data-i18n="footer.reels_privacy">Reels Çarkı Privacy</a></li>
-                            <li><a href="lol-trivia/privacy-policy.html" data-i18n="footer.lol_privacy">LoL Trivia Privacy</a></li>
-                            <li><a href="auraly/privacy-policy.html">Auraly Privacy</a></li>
-                            <li><a href="auraly/terms-of-use.html">Auraly Terms</a></li>
-                            <li><a href="auraly/eula.html">Auraly EULA</a></li>
-                            <li><a href="slay-or-nay/privacy-policy.html">Slay or Nay Privacy</a></li>
-                            <li><a href="slay-or-nay/terms-of-use.html">Slay or Nay Terms</a></li>
-                            <li><a href="glow-or-no/privacy-policy.html">Glow or No Privacy</a></li>
-                            <li><a href="glow-or-no/terms-of-use.html">Glow or No Terms</a></li>
-                            <li><a href="pusula/privacy-policy.html" data-i18n="footer.pusula_privacy">Pusula Privacy</a></li>
-                            <li><a href="pusula/terms-of-use.html" data-i18n="footer.pusula_terms">Pusula Terms</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="footer-copyright" data-i18n="footer.copyright">
-                    © 2026 Centaur Studios. All rights reserved.
-                </div>
-                <div class="footer-socials">
-                    <a href="https://github.com/egebilir" class="social-link" id="footerGithub" target="_blank" rel="noopener" aria-label="GitHub">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    </a>
-                    <a href="https://www.instagram.com/egebilir/" class="social-link" id="footerInstagram" target="_blank" rel="noopener" aria-label="Instagram">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="js/main.js"></script>
+<script src="js/home.js" defer></script>
 </body>
 </html>
