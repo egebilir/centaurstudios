@@ -9,7 +9,7 @@
     'hero.title': 'İnsanların tekrar tekrar <em>döndüğü</em> uygulamalar ve web siteleri.',
     'hero.sub': 'Centaur Studios; iOS, Android ve web için mobil uygulamaları ve web platformlarını baştan sona tasarlar, geliştirir ve bakımını yapar.',
     'hero.cta1': 'Proje başlat', 'hero.cta2': 'Neler yapıyoruz',
-    'hero.meta': 'Türkiye · 2026’da kuruldu',
+    'hero.meta': 'Türkiye · 2025’te kuruldu',
     'services.eyebrow': 'Neler yapıyoruz',
     'services.title': 'Üç iş, <em>doğru şekilde</em>.',
     'services.1.t': 'Mobil uygulamalar',
