@@ -166,3 +166,10 @@ html:has(:focus-visible){scroll-behavior:auto}
 #work a:focus-visible{outline-offset:3px;scroll-margin:20px}
 #work figure a:focus-visible{outline-offset:-5px}
 #work h2 a{display:inline-flex;align-items:flex-start}
+/* The work section has a light surface. Preserve every pixel of the demo previews. */
+#work a:focus-visible {outline-color:#723914}
+#work figure a:focus-visible {outline-color:#fff8e9;box-shadow:inset 0 0 0 6px #4c0a1e}
+#work .mo-pc__visual img {object-fit:contain;background:#300c14}
+#work:not(.is-live) .mo-pc__visual img {aspect-ratio:auto}
+#work.is-live .mo-pc__visuals {aspect-ratio:16/9}
+#work .mo-pc__visual a:hover img {transform:none;filter:brightness(1.08)}
