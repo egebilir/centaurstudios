@@ -9,9 +9,9 @@
 <meta property="og:title" content="Vape Shop · Кострома"><meta property="og:type" content="website">
 <meta property="og:image" content="https://centaurstudios.online/demo/kostroma-vape/experience/ronin.webp">
 <meta property="og:description" content="Демо от Centaur Studios">
-<link rel="preload" as="image" href="ronin.webp"><link rel="stylesheet" href="night.css?v=2">
+<link rel="preload" as="image" href="ronin.webp"><link rel="stylesheet" href="night.css?v=3">
 <script>if(self===top && location.pathname.includes("/demo/kostroma-vape/experience") && location.protocol!=="file:") location.replace('../'+location.search);</script>
-<script defer src="shop.js?v=2"></script><script defer src="night.js?v=2"></script>
+<script defer src="shop.js?v=3"></script><script defer src="night.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">К содержанию</a>
@@ -58,14 +58,12 @@
 <button aria-pressed="false" aria-controls="samples" data-category="tobacco"><svg viewBox="0 0 24 24"><path d="M3 5h18l-3 7-5 2v4l4 2H7l4-2v-4l-5-2zM5 8h14"/></svg><span data-t="tobacco"></span></button>
 <button aria-pressed="false" aria-controls="samples" data-category="misc"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-t="misc"></span></button>
 </div></div>
-<div class="sample-frame" id="samples">
-<img src="devices.webp" width="1448" height="1086" alt="" loading="lazy" decoding="async">
-<img src="liquids.webp" width="1448" height="1086" alt="" loading="lazy" decoding="async" hidden>
-<img src="tobacco.webp" width="1080" height="810" alt="" loading="lazy" decoding="async" hidden>
-<img src="misc.webp" width="1080" height="810" alt="" loading="lazy" decoding="async" hidden>
-<div class="beam"></div><div class="reticle"></div><span id="spec"></span>
-</div>
+<div class="products" role="group" id="samples"></div>
 </section>
+<dialog id="item-view" aria-labelledby="item-name"><div class="item-wrap">
+<div class="dialogtop"><div class="label"><i></i><span data-t="showcase"></span></div><button type="button" class="dismiss">×</button></div>
+<div id="item-photo"></div><strong id="item-name"></strong><div class="cost" id="item-price"></div>
+</div></dialog>
 <section id="place" hidden>
 <div class="label"><i></i><span data-t="loc">Пример локации</span></div>
 <h2><span data-t="city">Кострома</span><br><em data-t="address">Центр города</em></h2>

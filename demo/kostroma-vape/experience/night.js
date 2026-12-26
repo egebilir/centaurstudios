@@ -70,7 +70,7 @@ function drawComments(){
 }
 drawComments()
 commentList.setAttribute('aria-label',t.reviews)
-$('.dismiss').setAttribute('aria-label',t.close)
+$('#editor .dismiss').setAttribute('aria-label',t.close)
 $('.faces').setAttribute('aria-label',t.avatar);$('.rating').setAttribute('aria-label',t.score)
 function choose(){
  all('.faces button').forEach((b,i)=>b.setAttribute('aria-pressed',i===face))
@@ -87,7 +87,7 @@ for(let i=1;i<=5;i++){
 }
 choose()
 $('#compose').onclick=()=>{editor.showModal();$('#author').focus()}
-$('.dismiss').onclick=()=>editor.close()
+$('#editor .dismiss').onclick=()=>editor.close()
 $('#editor form').onsubmit=e=>{
  e.preventDefault()
  const name=$('#author').value.trim(),text=$('#message').value.trim()
@@ -98,20 +98,49 @@ $('#editor form').onsubmit=e=>{
  face=3;score=5;choose();pulse(.24)
 }
 
-const variants=all('.categories button'), pictures=all('#samples img')
-pictures[2].alt=t.hookah;pictures[3].alt=t.extras;$('#spec').textContent=t.devices;pictures[0].alt=t.deviceAlt;pictures[1].alt=t.liquidAlt
+const variants=all('.categories button'),productView=$('#item-view')
+const langSlot=['ru','tr','en'].indexOf(lang)
+t.showcase=['Цены для примера','Örnek fiyatlar','Sample prices'][langSlot]
 $('.categories').setAttribute('aria-label',t.products)
+$('#item-view .dismiss').setAttribute('aria-label',t.close)
+$('#item-view .dismiss').onclick=()=>productView.close()
+productView.onclick=e=>{if(e.target===productView)productView.close()}
+const numberFormat=new Intl.NumberFormat(lang==='ru'?'ru-RU':lang,{useGrouping:true})
+let current=-1
 function swap(index){
- if(!pictures[index].hidden)return;$('#spec').textContent=[t.devices,t.liquids,t.hookah,t.extras][index]
- variants.forEach((v,i)=>{v.setAttribute('aria-pressed',i===index);pictures[i].hidden=i!==index})
- if(!frozen){
-  pulse(.24)
-  const side=index?1:-1
-  pictures[index].animate([{opacity:0,transform:'translateX('+side*36+'px) scale(.93)',filter:'brightness(1.7)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.15,.83,.25,1)'})
-  $('#samples .beam').animate([{top:'0%',opacity:0},{opacity:1,offset:.21},{top:'100%',opacity:0}],{duration:670})
+ if(index===current)return
+ const initial=current===-1
+ current=index
+ variants.forEach((v,i)=>v.setAttribute('aria-pressed',i===index))
+ const list=$('#samples')
+ list.setAttribute('aria-label',t[variants[index].dataset.category])
+ list.replaceChildren()
+ for(const [i,row] of s.catalogue[index].entries()){
+  const name=row[langSlot],price=numberFormat.format(row[3])+' ₽'
+  const card=create('button','stock'),art=create('span','stock-art'),image=create('span','stock-image sheet'+index)
+  image.style.backgroundPosition=(row[4]*50)+'% '+(index%2*100)+'%'
+  const note=create('span','stock-details'),zoom=create('span','zoom','↗')
+  zoom.setAttribute('aria-hidden','true')
+  art.append(image)
+  note.append(create('strong','',name),create('span','cost',price))
+  card.append(art,note,zoom)
+  card.setAttribute('aria-haspopup','dialog')
+  card.onclick=()=>{
+   $('#item-name').textContent=name
+   $('#item-price').textContent=price
+   $('#item-photo').replaceChildren(image.cloneNode())
+   productView.showModal()
+   pulse(.12)
+  }
+  list.append(card)
+  if(!initial&&!frozen)card.animate([{opacity:.1,transform:'translateY(18px)',clipPath:'inset(0 0 90% 0)'},{opacity:1,transform:'none',clipPath:'inset(0)'}],{duration:420,delay:i*65,easing:'cubic-bezier(.15,.83,.25,1)',fill:'backwards'})
  }
+ if(!initial)pulse(.18)
 }
-variants.forEach((v,i)=>{v.onclick=()=>swap(i)})
+variants.forEach((v,i)=>v.onclick=()=>swap(i))
+swap(0)
+
+
 t.city=s.city[lang];t.address=s.address[lang];t.shop=t.city+' · '+t.country
 if(!s.sample){t.loc=t.place;t.route=t.directions;t.local=t.zone;t.concept=s.brand}
 for(const el of all('[data-t]'))el.textContent=t[el.dataset.t]
@@ -237,16 +266,16 @@ for(const b of all('[data-go]'))b.onclick=()=>go(+b.dataset.go,+b.dataset.go>sce
 const step=dir=>go((scene+dir+chapters.length)%chapters.length,dir)
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
 addEventListener('keydown',e=>{
- if(editor.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+ if(editor.open||productView.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(e.target.closest('.categories')){const i=(variants.indexOf(e.target.closest('button'))+(e.key==='ArrowRight'?1:-1)+variants.length)%variants.length;swap(i);variants[i].focus();return}step(e.key==='ArrowRight'?1:-1)}
  if(e.key==='Escape')go(0,-1)
 })
 let start
 addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true})
 addEventListener('touchend',e=>{
- if(!start||editor.open)return
+ if(!start||editor.open||productView.open)return
  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
- if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){if(scene===1&&e.target.closest('#samples'))swap((pictures.findIndex(pic=>!pic.hidden)+(dx<0?1:-1)+pictures.length)%pictures.length);else step(dx>0?-1:1)}
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){if(scene===1&&e.target.closest('#samples'))swap((current+(dx<0?1:-1)+variants.length)%variants.length);else step(dx>0?-1:1)}
  start=null
 },{passive:true})
 // Project a separate layer of wind-driven rain and sparks over the key art.
