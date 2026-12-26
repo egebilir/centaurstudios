@@ -9,5 +9,6 @@ window.shop = {
   landmark: { ru: "Сусанинская площадь", tr: "Susaninskaya Meydanı", en: "Susaninskaya Square" },
   map: "https://yandex.ru/maps/7/kostroma/?text=Сусанинская%20площадь%20Кострома",
   sample: true,
+  contacts: {vk:"", telegram:"", phone:"", whatsapp:""}, // VK and Telegram names, E.164 phone numbers
   schedule: [["10:00","21:00"],["10:00","21:00"],["10:00","21:00"],["10:00","21:00"],["10:00","22:00"],["10:00","22:00"],["11:00","20:00"]]
 }

@@ -10,6 +10,108 @@ const choice=new URLSearchParams(location.search).get('lang')
 const lang=Object.hasOwn(texts,choice)?choice:'ru',s=window.shop
 root.lang=lang
 const t=Object.fromEntries('skip home place hours audio country concept find business loc copy done route local closed today prev next pause play neon ice sunset laser show directions zone week demo'.split(' ').map((k,i)=>[k,texts[lang][i]]))
+const copy={
+ ru:{products:'Витрина',check:'Смотреть товары',showcase:'Пример витрины',placeholder:'Здесь будут',yours:'ваши товары',devices:'Устройства',liquids:'Жидкости',deviceAlt:'Макеты трёх устройств без логотипов',liquidAlt:'Три флакона с пустыми этикетками'},
+ tr:{products:'Vitrin',check:'Ürünleri incele',showcase:'Örnek vitrin',placeholder:'Burada sizin',yours:'ürünleriniz yer alacak',devices:'Cihazlar',liquids:'Likitler',deviceAlt:'Üç örnek cihaz',liquidAlt:'Etiketleri boş üç likit şişesi'},
+ en:{products:'Products',check:'Check Products',showcase:'Sample showcase',placeholder:'Your products',yours:'will appear here',devices:'Devices',liquids:'E-liquids',deviceAlt:'Three unbranded device mockups',liquidAlt:'Three sample bottles with blank labels'}
+}
+Object.assign(t,copy[lang])
+const extra={
+ru:['Табаки','Другое','Табак для кальяна','Картриджи, испарители и кабели','Контакты','Позвонить','Здесь будут контакты вашего магазина.','Отзывы','Примеры отзывов','Оставить отзыв','Ваше имя','Ваш отзыв','Отзыв сохранится только в этом браузере.','Сохранить','Пример','На этом устройстве','Удалить','Закрыть','Аватар','Оценка','Заполните имя и текст отзыва.','Не удалось сохранить отзыв в браузере.','Быстро ответили в Telegram и подсказали, где вход со стороны площади.','На карте сразу нашла нужное здание. Удобно, что часы работы указаны на каждый день.','Вечером было многолюдно, но очередь прошла быстро.'],
+tr:['Tütünler','Diğer','Nargile tütünleri','Kartuşlar, bobinler ve kablolar','İletişim','Telefon','Mağazanızın iletişim bilgileri burada yer alacak.','Yorumlar','Örnek yorumlar','Yorum yaz','Adınız','Yorumunuz','Yorumunuz yalnızca bu tarayıcıya kaydedilir.','Kaydet','Örnek','Bu cihazda','Sil','Kapat','Avatar','Puan','Adınızı ve yorumunuzu girin.','Bu tarayıcıda yorum kaydedilemedi.','Telegram’da hemen cevap verdiler. Meydan tarafındaki girişi tarif ettiler.','Haritadan binayı hemen buldum. Her günün çalışma saatlerini ayrı ayrı görmek işime yaradı.','Akşam kalabalıktı ama sıra hızlı ilerledi.'],
+en:['Tobacco','Misc','Hookah tobacco','Cartridges, coils and cables','Contact','Phone','Your store’s contact details will appear here.','Reviews','Sample reviews','Write a review','Your name','Your review','Your review will only be saved in this browser.','Save','Sample','On this device','Delete','Close','Avatar','Rating','Enter your name and review.','This browser could not save your review.','Got a quick reply on Telegram with directions to the entrance on the square.','Found the building on the map right away. Having opening hours for each day helped.','There was a crowd in the evening, but the queue moved quickly.']
+}
+'tobacco misc hookah extras place phone demoContact reviews community write author message privacy save sample mine remove close avatar score empty failed quote1 quote2 quote3'.split(' ').forEach((key,i)=>t[key]=extra[lang][i])
+const links=all('[data-contact]')
+for(const button of links){
+ const key=button.dataset.contact,value=s.contacts[key].trim().replace(/^@/,'')
+ const digits=value.replace(/\D/g,'')
+ const real=key==='vk'||key==='telegram'?/^[a-zA-Z0-9._-]+$/.test(value):digits.length>=7
+ const address={vk:'https://vk.com/'+value,telegram:'https://t.me/'+value,phone:'tel:+'+digits,whatsapp:'https://wa.me/'+digits}
+ if(real){
+  const a=document.createElement('a')
+  a.href=address[key];a.dataset.contact=key
+  if(key!=='phone'){a.target='_blank';a.rel='noopener noreferrer'}
+  a.replaceChildren(...button.childNodes);button.replaceWith(a)
+ }else{
+  $('.contactnote').textContent=t.demoContact
+  button.onclick=()=>{
+   links.forEach(b=>b.setAttribute('aria-pressed',b===button))
+   $('.contactnote').textContent=button.textContent.trim()+' · '+t.demoContact
+   pulse(.16)
+  }
+ }
+}
+const editor=$('#editor'),commentList=$('.comments'),storageKey='centaur.kostroma.comments.v1'
+const examples=['Алексей Орлов','Анна Соколова','Дмитрий Волков'].map((name,i)=>({name,text:t['quote'+(i+1)],face:i,score:i===2?4:5}))
+const create=(tag,cls,content)=>{const el=document.createElement(tag);el.className=cls;if(content!==undefined)el.textContent=content;return el}
+let posts=[],score=5,face=3
+try{
+ const saved=JSON.parse(localStorage.getItem(storageKey)||'[]')
+ if(Array.isArray(saved))posts=saved.filter(p=>typeof p?.name==='string'&&typeof p.text==='string'&&[0,1,2,3].includes(p.face)&&[1,2,3,4,5].includes(p.score))
+}catch{}
+function drawComments(){
+ commentList.replaceChildren()
+ for(const [index,item] of posts.concat(examples).entries()){
+  const local=index<posts.length,card=create('article','comment')
+  const pic=create('div','avatar face'+item.face)
+  const name=create('strong','',item.name),badge=create('small','',local?t.mine:t.sample)
+  const rating=create('div','stars','★'.repeat(item.score)+'☆'.repeat(5-item.score))
+  rating.setAttribute('aria-label',item.score+' / 5')
+  const body=create('div','opinion')
+  body.append(name,badge,rating,create('p','',item.text))
+  if(local){
+   const remove=create('button','erase',t.remove)
+   remove.onclick=()=>{const next=posts.filter((_,k)=>k!==index);try{localStorage.setItem(storageKey,JSON.stringify(next));posts=next;drawComments()}catch{remove.textContent=t.failed}}
+   body.append(remove)
+  }
+  card.append(pic,body);commentList.append(card)
+ }
+}
+drawComments()
+commentList.setAttribute('aria-label',t.reviews)
+$('.dismiss').setAttribute('aria-label',t.close)
+$('.faces').setAttribute('aria-label',t.avatar);$('.rating').setAttribute('aria-label',t.score)
+function choose(){
+ all('.faces button').forEach((b,i)=>b.setAttribute('aria-pressed',i===face))
+ all('.rating button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===score-1);b.classList.toggle('lit',i<score)})
+}
+for(let i=0;i<4;i++){
+ const b=create('button','avatar face'+i)
+ b.type='button';b.setAttribute('aria-label',t.avatar+' '+(i+1));b.onclick=()=>{face=i;choose()}
+ $('.faces').append(b)
+}
+for(let i=1;i<=5;i++){
+ const b=create('button','','★')
+ b.type='button';b.setAttribute('aria-label',t.score+' '+i+'/5');b.onclick=()=>{score=i;choose()};$('.rating').append(b)
+}
+choose()
+$('#compose').onclick=()=>{editor.showModal();$('#author').focus()}
+$('.dismiss').onclick=()=>editor.close()
+$('#editor form').onsubmit=e=>{
+ e.preventDefault()
+ const name=$('#author').value.trim(),text=$('#message').value.trim()
+ if(!name||!text){$('#privacy').textContent=t.empty;return}
+ const next=[{name,text,score,face},...posts]
+ try{localStorage.setItem(storageKey,JSON.stringify(next))}catch{$('#privacy').textContent=t.failed;return}
+ posts=next;drawComments();commentList.scrollTop=0;editor.close();e.target.reset();$('#privacy').textContent=t.privacy
+ face=3;score=5;choose();pulse(.24)
+}
+
+const variants=all('.categories button'), pictures=all('#samples img')
+pictures[2].alt=t.hookah;pictures[3].alt=t.extras;$('#spec').textContent=t.devices;pictures[0].alt=t.deviceAlt;pictures[1].alt=t.liquidAlt
+$('.categories').setAttribute('aria-label',t.products)
+function swap(index){
+ if(!pictures[index].hidden)return;$('#spec').textContent=[t.devices,t.liquids,t.hookah,t.extras][index]
+ variants.forEach((v,i)=>{v.setAttribute('aria-pressed',i===index);pictures[i].hidden=i!==index})
+ if(!frozen){
+  pulse(.24)
+  const side=index?1:-1
+  pictures[index].animate([{opacity:0,transform:'translateX('+side*36+'px) scale(.93)',filter:'brightness(1.7)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.15,.83,.25,1)'})
+  $('#samples .beam').animate([{top:'0%',opacity:0},{opacity:1,offset:.21},{top:'100%',opacity:0}],{duration:670})
+ }
+}
+variants.forEach((v,i)=>{v.onclick=()=>swap(i)})
 t.city=s.city[lang];t.address=s.address[lang];t.shop=t.city+' · '+t.country
 if(!s.sample){t.loc=t.place;t.route=t.directions;t.local=t.zone;t.concept=s.brand}
 for(const el of all('[data-t]'))el.textContent=t[el.dataset.t]
@@ -109,7 +211,7 @@ const blades=Array.from({length:16},()=>$('#cut').appendChild(document.createEle
 const chapters=all('main section')
 let busy=false
 function show(i){
- scene=i;root.dataset.view=i;root.style.setProperty('--scene',i)
+ if(scrollY)scrollTo(0,0);scene=i;root.dataset.view=i;root.style.setProperty('--scene',i)
  const relocate=chapters.some(panel=>panel.contains(document.activeElement))
  chapters.forEach((section,k)=>{section.hidden=k!==i;section.classList.toggle('live',k===i)})
  all('nav button').forEach((button,k)=>{if(k===i)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')})
@@ -132,19 +234,19 @@ function go(i,dir=1){
  setTimeout(()=>show(i),325);setTimeout(()=>busy=false,690)
 }
 for(const b of all('[data-go]'))b.onclick=()=>go(+b.dataset.go,+b.dataset.go>scene?1:-1)
-const step=dir=>go((scene+dir+3)%3,dir)
+const step=dir=>go((scene+dir+chapters.length)%chapters.length,dir)
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
 addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+ if(editor.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(e.target.closest('.categories')){const i=(variants.indexOf(e.target.closest('button'))+(e.key==='ArrowRight'?1:-1)+variants.length)%variants.length;swap(i);variants[i].focus();return}step(e.key==='ArrowRight'?1:-1)}
  if(e.key==='Escape')go(0,-1)
 })
 let start
 addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true})
 addEventListener('touchend',e=>{
- if(!start)return
+ if(!start||editor.open)return
  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
- if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)step(dx>0?-1:1)
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){if(scene===1&&e.target.closest('#samples'))swap((pictures.findIndex(pic=>!pic.hidden)+(dx<0?1:-1)+pictures.length)%pictures.length);else step(dx>0?-1:1)}
  start=null
 },{passive:true})
 // Project a separate layer of wind-driven rain and sparks over the key art.
