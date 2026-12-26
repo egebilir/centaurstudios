@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr" data-type="place" data-motion data-buttons="block" data-radius="sharp">
+<head><script>if(top===self)location.replace("/demo/sula/"+location.search+location.hash)</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sula · Volga kıyısındaki masanız</title>
+<meta name="description" content="Kostroma’da Sula. Odun fırınından yemekler, salon fotoğrafları ve fiyatlı menü.">
+<meta name="theme-color" content="#25070e"><meta name="robots" content="noindex,nofollow">
+<meta name="page-type" content="place"><meta name="page-kind" content="place"><meta name="site-kind" content="other">
+<meta property="og:title" content="Sula · Kostroma"><meta property="og:description" content="Volga yöresinin mutfağı"><meta property="og:image" content="v0.webp"><meta property="og:type" content="website">
+<link rel="icon" href="sula.png"><link rel="preload" href="v0.webp" as="image"><link rel="preload" href="display-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script defer src="app-tr.js"></script>
+</head>
+<body id="top">
+
+
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs><filter x="0%" y="0%" width="100%" height="100%" id="ivory" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.96  0 0 0 0 0.87  0 -1.03 0 1.03 0"/></filter>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q5-1.2 10 1.5Q17 18 22 19V4q-6-1-10 2v14"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17.5h1m3 0h1"/></symbol>
+<symbol id="ornament" viewBox="0 0 152 22"><path d="M0 11h49m54 0h49M54 11l4-4 4 4-4 4zM90 11l4-4 4 4-4 4zM66 11L76 1l10 10-10 10zM71 6l10 10M71 16 81 6M66 11h20M76 1v20"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 4.5v15l12-7.5z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol><symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-9 14-9 14 0m-1-15a3.5 3.5 0 010 6.7m2 2c3 .4 5 2.4 5 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.7 12.6C-1 7 5.2-.2 10.7 5L12 6.3 13.3 5C19-.2 25 7 20.3 12.6Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="skip" href="#main">İçeriğe geç</a>
+<a class="location" href="#visit"><svg aria-hidden="true"><use href="#pin"/></svg>Kostroma</a>
+<a class="brand" href="#top" aria-label="Sula ana sayfa"><img alt="Sula" src="sula.png"></a><nav id="nav" aria-label="Gezinti"><a href="#about">Hakkımızda</a><a href="#menu">Menü</a><button data-hall>Etkinlikler</button><a href="#dinner">İki kişilik</a><a href="#visit">İletişim</a></nav>
+<button class="btn reserve" data-book>Rezervasyon</button>
+<button class="navtoggle" aria-expanded="false" aria-label="Menüyü aç" aria-controls="nav"><svg><path d="M2 7h20M2 16h20"/></svg></button>
+</div></header>
+<main id="main">
+<section class="hero" aria-label="Sula restoran">
+
+<div class="landscape"><img src="v0.webp" alt="Sula’nın panoramik pencerelerinde akşam ışığı" fetchpriority="high"></div>
+<div class="welcome">
+<h1><img src="sula.png" alt="Sula" width="935" height="476"></h1>
+<p>Volga yöresinin mutfağı</p>
+<div class="quick" role="group" aria-label="Akşam yemeği"><button type="button" class="picker" id="qdate" data-field="date"><svg aria-hidden="true"><use href="#calendar"/></svg><span><small>Tarih</small><strong id="qdateVal"></strong></span><svg aria-hidden="true"><use href="#down"/></svg></button><button type="button" class="picker" id="qtime" data-field="time"><svg aria-hidden="true"><use href="#clock"/></svg><span><small>Saat</small><strong id="qtimeVal"></strong></span><svg aria-hidden="true"><use href="#down"/></svg></button><button type="button" class="picker" id="qguests" data-field="guests"><svg aria-hidden="true"><use href="#people"/></svg><span><small>Kişi</small><strong id="qguestsVal"></strong></span><svg aria-hidden="true"><use href="#down"/></svg></button><button class="btn explore" data-tour>Masa seç</button></div>
+</div>
+<svg class="rivers" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-50 1 C 220 140 350 22 610 145 S 990 123 1150 122 S 1370 30 1500 23"/><path pathLength="1" d="M-50 10 C 220 146 350 34 610 152 S 990 133 1150 129 S 1370 39 1500 33"/><path pathLength="1" d="M-50 19 C 220 152 350 46 610 159 S 990 143 1150 136 S 1370 48 1500 43"/><path pathLength="1" d="M-50 28 C 220 158 350 58 610 166 S 990 153 1150 143 S 1370 57 1500 53"/><path pathLength="1" d="M-50 37 C 220 164 350 70 610 173 S 990 163 1150 150 S 1370 66 1500 63"/><path pathLength="1" d="M-50 46 C 220 170 350 82 610 180 S 990 173 1150 157 S 1370 75 1500 73"/><path pathLength="1" d="M-50 55 C 220 176 350 94 610 187 S 990 183 1150 164 S 1370 84 1500 83"/><path pathLength="1" d="M-50 64 C 220 182 350 106 610 194 S 990 193 1150 171 S 1370 93 1500 93"/><path pathLength="1" d="M-50 73 C 220 188 350 118 610 201 S 990 203 1150 178 S 1370 102 1500 103"/><path pathLength="1" d="M-50 82 C 220 194 350 130 610 208 S 990 213 1150 185 S 1370 111 1500 113"/><path pathLength="1" d="M-50 91 C 220 200 350 142 610 215 S 990 223 1150 192 S 1370 120 1500 123"/><path pathLength="1" d="M-50 100 C 220 206 350 154 610 222 S 990 233 1150 199 S 1370 129 1500 133"/><path pathLength="1" d="M-50 109 C 220 212 350 166 610 229 S 990 243 1150 206 S 1370 138 1500 143"/><path pathLength="1" d="M-50 118 C 220 218 350 178 610 236 S 990 253 1150 213 S 1370 147 1500 153"/><path pathLength="1" d="M-50 127 C 220 224 350 190 610 243 S 990 263 1150 220 S 1370 156 1500 163"/></svg>
+<div class="wrap foot"><button id="playFilm"><span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>Sula’da bir akşam</button><a class="discover" href="#about" aria-label="Sula’yı tanıyın"><svg aria-hidden="true"><use href="#down"/></svg></a><a class="hours" href="#visit"><svg aria-hidden="true"><use href="#clock"/></svg><span>Açılış saatleri</span></a></div>
+</section>
+<section class="about" id="about"><div class="wrap duo">
+<figure class="frame reveal"><img src="v4.webp" alt="Tuğla duvarın yanında masalar"></figure>
+<div class="story reveal"><div class="eyebrow"><i></i>Hakkımızda</div>
+<h2>Volga <em>kıyısında</em></h2>
+<p>Sula Nehri bir zamanlar Kostroma Kremlin’i boyunca akardı. 18. yüzyılda yatağı şehrin sokaklarının altında kaldı. Adı şimdi tabelamızda yaşıyor.</p>
+<p>Salondan iki geleneksel Rus fırınında çalışan şefleri görebilirsiniz. Otlu börekle servis edilen mersin balığını veya kuru erikli kazı deneyin.</p>
+<button data-gallery class="line">Salonu keşfet</button>
+</div></div></section>
+<section id="menu"><div class="wrap duo">
+<div class="dishes reveal"><div class="eyebrow"><i></i>Seçme lezzetler</div><h2>Menü</h2>
+<div id="categories" role="group" aria-label="Menü bölümleri"></div>
+<ul id="items" aria-live="polite"></ul><button id="faves" hidden></button>
+<a class="line" href="https://rrhotel.ru/uploads/documents/01MA4M1R3EZAJ62KVWXJZ9S5XM.pdf" target="_blank" rel="noopener">Tam menü (PDF)</a>
+</div>
+<figure class="frame pair reveal" id="foodPhotos"><img id="dish" src="food.webp" alt="Sula menüsünden yemekler" width="540" height="304" loading="lazy"><img id="second" src="oven.webp" width="540" height="360" alt="Açık mutfakta Rus fırınları" loading="lazy"></figure>
+</div></section>
+<section class="event" id="dinner"><img src="v8.webp" loading="lazy" alt="Sarkıt lambaların altında sakin bir masa"><div class="wrap reveal">
+<div class="eyebrow"><i></i>Özel bir gün</div><h2>İki kişilik <em>bir akşam</em></h2>
+<p>Yıl dönümünüz için masanızı seçin ve birkaç satır yazın. Sula menüsündeki illüstrasyonla size özel bir kart hazırlayalım.</p>
+<button class="btn" data-tour data-anniversary>Akşamı planla</button></div></section></main>
+<footer class="closing" id="visit">
+<div class="wrap"><div class="visitgrid">
+<div><div class="eyebrow">İletişim</div><h2>Sula’ya <em>gelin</em></h2></div>
+<div><h3>Kostroma</h3><p>1 Mayıs Caddesi, 15<br>Russkaya Reka Oteli<br><a href="tel:+74942494061">+7 (4942) 49-40-61</a></p><a class="line" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=%D0%9A%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%BC%D0%B0%20%D0%A1%D1%83%D0%BB%D0%B0%201%20%D0%9C%D0%B0%D1%8F%2015">Haritayı aç</a></div>
+<div><h3>Açılış saatleri</h3><p>Paz–Per &nbsp; 07:00–00:00<br>Cum–Cmt &nbsp; 07:00–01:00</p><button class="line" data-book>Rezervasyon</button></div>
+</div>
+<div class="credits"><span>Sula · Tasarım konsepti</span><button id="sources">Fotoğraflar ve çizimler</button><a href="#top">Başa dön</a></div></div></footer>
+<dialog id="gallery" aria-labelledby="galleryTitle"><button class="close" aria-label="Galeriyi kapat"><svg><use href="#cross"/></svg></button>
+<h2 id="galleryTitle">Galeri</h2><div id="pictures"></div></dialog>
+<dialog id="zoom" aria-label="Büyük fotoğraf"><button class="close" aria-label="Galeriye dön"><svg><use href="#cross"/></svg></button><img alt=""></dialog>
+<dialog id="options" aria-labelledby="optionTitle"><button type="button" class="close" aria-label="Kapat"><svg aria-hidden="true"><use href="#cross"/></svg></button><h2 id="optionTitle"></h2><div id="optionsBody"></div></dialog>
+<dialog id="tour" aria-labelledby="zoneName"><button type="button" class="close" aria-label="Kapat"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+<div class="theatre">
+<div class="look" aria-live="polite"><div id="seatViews"></div>
+<button id="mark" aria-label="Bu yeri seç"><i></i><span>Burası</span></button>
+<div class="stepper"><button class="circle" id="prev" aria-label="Önceki yer"><svg aria-hidden="true"><use href="#left"/></svg></button>
+<button class="circle" id="next" aria-label="Sonraki yer"><svg aria-hidden="true"><use href="#right"/></svg></button></div>
+</div>
+<div class="salon"><div class="eyebrow"><i></i>Salondaki yeriniz</div>
+<h2 id="zoneName"></h2><p id="zoneBlurb"></p><div id="locations" role="group" aria-label="Yer seçin"></div>
+<div id="plan" class="plan"></div><button class="btn go" id="pickSeat">Bu yeri seç</button>
+<button id="anySeat">Fark etmez</button>
+<small>Masa seçiminiz tercihinizi belirtir. Restoranın onayı gerekir.</small></div>
+</div></dialog>
+<dialog id="booking" aria-labelledby="bookTitle"><button type="button" class="close" aria-label="Kapat"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+<div class="eyebrow">Sula · Kostroma</div><h2 id="bookTitle">Rezervasyon</h2>
+<p class="notice">Demo · Bilgileriniz cihazınızda kalır. Talep gönderilmez.</p>
+<form id="request">
+<div class="triplet"><button type="button" class="picker" id="rdate" data-field="date"><svg aria-hidden="true"><use href="#calendar"/></svg><span><small>Tarih</small><strong id="rdateVal"></strong></span><svg aria-hidden="true"><use href="#down"/></svg></button><button type="button" class="picker" id="rtime" data-field="time"><svg aria-hidden="true"><use href="#clock"/></svg><span><small>Saat</small><strong id="rtimeVal"></strong></span><svg aria-hidden="true"><use href="#down"/></svg></button><button type="button" class="picker" id="rguests" data-field="guests"><svg aria-hidden="true"><use href="#people"/></svg><span><small>Kişi</small><strong id="rguestsVal"></strong></span><svg aria-hidden="true"><use href="#down"/></svg></button></div>
+<button class="pref" id="changeSeat" type="button"><img id="seatMini" alt=""><span><small>Masa tercihi</small><strong id="prefName"></strong></span><u>Değiştir</u></button>
+<label class="oc">Özel gün<select id="occasion"><option>Sıradan bir akşam</option><option>Yıl dönümü</option><option>Doğum günü</option><option>Romantik buluşma</option><option>Diğer</option></select></label>
+<label>Özel istekler<textarea placeholder="Örneğin tatlıyı kahveyle birlikte servis edin" id="wishes" rows="2" maxlength="180"></textarea></label>
+<p id="err" role="alert"></p>
+<button class="btn" type="submit">Bilgileri kontrol et</button>
+</form>
+<div id="review" hidden>
+<div class="reviewPhoto"><img alt="" id="reviewImage"><strong id="reviewPlace"></strong></div>
+<p id="details"></p><p id="note"></p>
+<button class="line" id="edit">Bilgileri düzenle</button>
+<button class="btn" id="makeCard"><svg aria-hidden="true"><use href="#mail"/></svg>Davetiye oluştur</button>
+<button id="finish" class="quiet">Ön izlemeyi bitir</button></div>
+</dialog>
+<dialog id="invitation" aria-labelledby="cardTitle"><button type="button" class="close" aria-label="Kapat"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+<div class="studio"><div class="paper"><div id="letter"><canvas id="postcard" width="1080" height="1440" role="img" aria-label="Volga manzaralı kişisel davetiye"></canvas></div></div>
+<div class="editor"><div class="eyebrow"><i></i>Sula’dan bir kart</div><h2 id="cardTitle">Davetiye</h2>
+<p>Kartı kaydedip bu akşamı paylaşmak istediğiniz kişiye gönderebilirsiniz.</p>
+<label>Kime<input id="to" maxlength="27" autocomplete="off" placeholder="İsim girin"></label>
+<label>Mesajınız<textarea id="message" rows="3" maxlength="100"></textarea></label>
+<button class="btn" id="saveCard">Davetiyeyi kaydet</button>
+<button class="quiet" id="backCard">Bilgilere dön</button>
+<small>Bu davetiye bir rezervasyon onayı değildir.</small></div></div></dialog>
+<dialog id="shortlist" aria-labelledby="likeTitle"><button type="button" class="close" aria-label="Kapat"><svg aria-hidden="true"><use href="#cross"/></svg></button><div class="eyebrow">Seçtiklerim</div><h2 id="likeTitle">Akşam menüm</h2>
+<div id="chosen"></div><p id="sum"></p><p class="notice">Tahmini tutar. Listeniz cihazınızda kalır. Sipariş verilmez.</p><button class="btn" id="backMenu">Menüye dön</button></dialog>
+<dialog id="credits" aria-labelledby="materials"><button class="close" aria-label="Kapat"><svg><use href="#cross"/></svg></button>
+<h2 id="materials">Kaynaklar</h2><p>Bağımsız bir tasarım sunumu · Centaur Studios. Bu sayfa Sula’nın resmî sitesi değildir.</p>
+<p><a href="https://rrhotel.ru/#restaurant" target="_blank" rel="noopener">Russkaya Reka ve restoran menüsü</a> — davetiye çizimi, logo, salon fotoğrafı, yemekler ve fiyatlar.</p>
+<p><a href="https://visit-kostroma.ru/gde-poest/restoran-sula/" target="_blank" rel="noopener">Kostroma turizm portalı</a> — restoran fotoğrafları ve saatler.</p>
+<p><a href="https://openkitchen.eda.yandex/article/news/launches/v-kostrome-otkrylsya-restoran-povolzhskoy-kuhni-sula" target="_blank" rel="noopener">Açık Mutfak</a> — yemek fotoğrafları.</p></dialog>
+<dialog id="film" aria-label="Sula’da bir akşam"><button class="close" aria-label="Filmi kapat"><svg><use href="#cross"/></svg></button>
+<div id="movie"></div><div class="cinema"><div class="eyebrow"><i></i>Sula’da bir akşam</div><h2 id="caption"></h2>
+<div class="transport"><button class="circle" id="hold" aria-label="Duraklat"><svg><use href="#pause"/></svg></button><div id="timeline"></div><button class="circle" id="cut" aria-label="Sonraki fotoğraf"><svg><use href="#right"/></svg></button></div></div></dialog><dialog id="events" aria-labelledby="evTitle">
+<button class="close" aria-label="Etkinlikleri kapat"><svg><use href="#cross"/></svg></button>
+<div class="venue">
+<div class="evIntro">
+<img src="event.webp" alt="Russkaya Reka etkinlik salonunda yuvarlak masalar">
+<div><div class="eyebrow"><i></i>Russkaya Reka etkinlik salonu</div>
+<h2 id="evTitle">Toplantılar <em>ve kutlamalar</em></h2>
+<p>280 m² salon, oturma düzenine bağlı olarak 250 kişiye kadar kapasite sunar. Ekran, profesyonel ses ve aydınlatma bulunur.</p>
+<a class="line" href="https://rrhotel.ru/#event-hall" target="_blank" rel="noopener">Otel sitesinde incele</a></div>
+</div>
+<div class="evForm">
+<div class="eyebrow">Etkinlik planı</div>
+<div class="evFields"><label>Etkinlik türü<select id="typeEv"><option>İş kahvaltısı</option><option>Düğün</option><option>Konferans</option><option>Doğum günü</option><option>Şirket etkinliği</option><option>Seminer</option><option>Özel akşam yemeği</option></select></label>
+<label>Tarih<input type="date" id="dayEv"></label></div>
+<div class="countrow"><label for="numEv">Kişi sayısı</label><input id="numEv" type="number" min="1" max="250" step="1" value="40"></div>
+<input type="range" min="1" max="250" value="40" id="slideEv" aria-label="Plandaki kişi sayısı">
+<div id="modes" role="group" aria-label="Örnek oturma planı"><button aria-pressed="true">Yuvarlak masalar</button><button aria-pressed="false">Sıralar</button></div>
+<svg id="mapEv" viewBox="0 0 540 192" role="img" aria-label="Örnek oturma planı"></svg>
+<p id="statEv" aria-live="polite"></p>
+<small>Örnek yerleşim. Düzeni, kapasiteyi ve müsaitliği otel onaylar.</small>
+<button class="btn" id="brief">Talep hazırla</button>
+</div></div></dialog>
+<dialog id="briefView" aria-labelledby="briefTitle"><button class="close" aria-label="Talebi kapat"><svg><use href="#cross"/></svg></button><h2 id="briefTitle">Otel talebi</h2>
+<label>Metni düzenleyebilirsiniz<textarea rows="7" id="briefText"></textarea></label>
+<p class="notice">Demo · Mesaj gönderilmez. İletişim için otelin formunu kullanın.</p>
+<button id="copyEv" class="btn">Metni kopyala</button>
+<a class="line" href="https://rrhotel.ru/#feedback" rel="noopener" target="_blank">Otel formunu aç</a></dialog>
+</body></html>
