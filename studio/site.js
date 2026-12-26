@@ -2,9 +2,9 @@
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
 const here='/demo/sula/', path=here+'experience/', reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
 const words={
-ru:{skip:'К содержанию',work:'Портфолио',studio:'Студия',contact:'Связаться',type:'Сайты для ресторанов',intro:'Создаём сайты, где гости могут изучить меню и выбрать столик по фотографии.',discover:'Наши работы',film:'Смотреть ролик',scroll:'Листайте вниз',featured:'Демо проекта',project:'Сула',place:'Портфолио · Кострома, Россия',concept:'Независимая концепция сайта',entrance:'Знакомство с залом',entranceP:'Прямо на первом экране укажите дату, время и число гостей.',seat:'Столик для двоих',seatP:'Сравните три уголка зала и выберите, где хотите провести вечер.',invite:'Личное приглашение',inviteP:'Впишите имя и пару тёплых слов в открытку с видом на Волгу.',launch:'Попробовать демо',ending:'Ваш ресторан в сети',about:'Мы начинаем с того, как вы встречаете гостей. Фотографируем зал, оформляем меню и подключаем вашу систему бронирования.',ask:'Расскажите о вашем ресторане.',copy:'Скопировать адрес',backtop:'Наверх',return:'Портфолио',copied:'Скопировано',language:'Выбрать язык',title:'Сайты для ресторанов',demo:'ДЕМО',play:'Смотреть',pause:'Пауза',close:'Закрыть',menu:'Меню'},
-tr:{skip:'İçeriğe geç',work:'Portföy',studio:'Stüdyo',contact:'İletişim',type:'Restoranlar için web tasarımı',intro:'Misafirlerin menüyü keşfedip oturacakları masayı fotoğrafına göre seçebildiği siteler tasarlıyoruz.',discover:'Projeleri keşfet',film:'Filmi izle',scroll:'Aşağı kaydır',featured:'Canlı demo',project:'Sula',place:'Portföy · Kostroma, Rusya',concept:'Bağımsız konsept tasarım',entrance:'Restorana ilk bakış',entranceP:'İlk ekranda tarihi, saati ve kişi sayısını seçin.',seat:'İki kişilik bir masa',seatP:'Salonun üç farklı köşesini karşılaştırıp akşamınızı geçirmek istediğiniz yeri seçin.',invite:'Kişisel davetiye',inviteP:'Volga manzaralı karta bir isim ve birkaç satır ekleyin.',launch:'Canlı demoyu aç',ending:'Restoranınızın web sitesi',about:'Sitenizi misafirlerinizi nasıl ağırladığınızı öğrenerek tasarlıyoruz. Salonu fotoğraflıyor, menüyü hazırlıyor ve rezervasyon sisteminizi siteye bağlıyoruz.',ask:'Bize restoranınızı anlatın.',copy:'Adresi kopyala',backtop:'Başa dön',return:'Portföy',copied:'Kopyalandı',language:'Dil seçin',title:'Restoranlar için web tasarımı',demo:'DEMO',play:'Oynat',pause:'Duraklat',close:'Kapat',menu:'Menü'},
-en:{language:'Select language',copied:'Copied',title:'Restaurant websites',demo:'DEMO',pause:'Pause',play:'Play',close:'Close',menu:'Menu'}
+ru:{skip:'К содержанию',work:'Портфолио',studio:'Студия',contact:'Связаться',type:'Независимая дизайн-студия',intro:'Проектируем и разрабатываем сайты, мобильные приложения и игры.',discover:'Наши работы',film:'Фильм о «Суле»',scroll:'Листайте вниз',featured:'Демо проекта',project:'Сула',place:'Портфолио · Кострома, Россия',concept:'Независимая концепция сайта',entrance:'Знакомство с залом',entranceP:'Прямо на первом экране укажите дату, время и число гостей.',seat:'Столик для двоих',seatP:'Сравните три уголка зала и выберите, где хотите провести вечер.',invite:'Личное приглашение',inviteP:'Впишите имя и пару тёплых слов в открытку с видом на Волгу.',launch:'Попробовать демо',ending:'Есть идея для проекта?',about:'Расскажите о задумке для сайта, приложения или игры. Начнём с рабочего прототипа, чтобы вы могли попробовать его в деле.',ask:'Напишите в студию.',copy:'Скопировать адрес',backtop:'Наверх',return:'Портфолио',copied:'Скопировано',language:'Выбрать язык',title:'Независимая дизайн-студия',demo:'ДЕМО',play:'Смотреть',pause:'Пауза',close:'Закрыть',menu:'Меню'},
+tr:{skip:'İçeriğe geç',work:'Portföy',studio:'Stüdyo',contact:'İletişim',type:'Bağımsız dijital stüdyo',intro:'Web siteleri, mobil uygulamalar ve oyunlar tasarlayıp geliştiriyoruz.',discover:'Projeleri keşfet',film:'Sula filmi',scroll:'Aşağı kaydır',featured:'Canlı demo',project:'Sula',place:'Portföy · Kostroma, Rusya',concept:'Bağımsız konsept tasarım',entrance:'Restorana ilk bakış',entranceP:'İlk ekranda tarihi, saati ve kişi sayısını seçin.',seat:'İki kişilik bir masa',seatP:'Salonun üç farklı köşesini karşılaştırıp akşamınızı geçirmek istediğiniz yeri seçin.',invite:'Kişisel davetiye',inviteP:'Volga manzaralı karta bir isim ve birkaç satır ekleyin.',launch:'Canlı demoyu aç',ending:'Aklınızda bir proje mi var?',about:'Bir web sitesi, mobil uygulama ya da oyun için fikrinizi paylaşın. Önce birlikte deneyebileceğimiz çalışan bir prototip hazırlayalım.',ask:'Stüdyoya yazın.',copy:'Adresi kopyala',backtop:'Başa dön',return:'Portföy',copied:'Kopyalandı',language:'Dil seçin',title:'Bağımsız dijital stüdyo',demo:'DEMO',play:'Oynat',pause:'Duraklat',close:'Kapat',menu:'Menü'},
+en:{language:'Select language',copied:'Copied',title:'Independent digital studio',demo:'DEMO',pause:'Pause',play:'Play',close:'Close',menu:'Menu'}
 }
 const lang=()=>document.documentElement.lang
 for(const el of all('[data-i]'))words.en[el.dataset.i]=el.textContent
@@ -28,6 +28,12 @@ function menu(open){$('#mobileNav').hidden=!open;$('#burger').setAttribute('aria
 $('#burger').onclick=()=>{closeLang();menu($('#mobileNav').hidden)}
 document.addEventListener('click',e=>{if(!e.target.closest('.langs'))closeLang();if(!e.target.closest('#burger'))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);closeLang()}})
+$('#work').addEventListener('focusin',e=>{
+ if(e.target.matches('a:focus-visible')){
+   const r=e.target.getBoundingClientRect()
+   if(r.top<12||r.bottom>innerHeight-12)e.target.scrollIntoView({block:'center',behavior:'instant'})
+ }
+})
 function translate(){
  for(const el of all('[data-i]'))el.textContent=w(el.dataset.i)
  for(const el of all('.langs')){
@@ -72,7 +78,7 @@ function transitionTo(enter,source){
  const go=cover.animate(enter?[{clipPath:box},{clipPath:full}]:[{opacity:1},{opacity:0}],{duration,easing:'cubic-bezier(.76,0,.19,1)',fill:'forwards'})
  go.onfinish=()=>{
    if(transition!==seq)return
-   if(enter){viewer.style.visibility='visible';$('#back').focus({preventScroll:true})
+   if(enter){viewer.style.visibility='visible';if(source)$('#back').focus({preventScroll:true})
      const fade=cover.animate([{opacity:1},{opacity:0}],{duration:duration*.6,fill:'forwards'})
      fade.onfinish=()=>{if(transition===seq)cover.hidden=true}
    }else{cover.hidden=true;opener?.focus({preventScroll:true})}
@@ -128,7 +134,7 @@ $('#watch').onclick=()=>{
 $('#stop').onclick=()=>reel.close();$('#pause').onclick=()=>playback(!paused)
 reel.onclose=()=>{cancelAnimationFrame(raf);paused=true}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&reel.open)playback(true)})
-import('./moment.js').then(({default:mount})=>mount($('#work'),{},{
+import('./assets/moments/pinned-chapters/moment.js').then(({default:mount})=>mount($('#work'),{},{
  reduced,scrub(root,draw){let id;function refresh(){cancelAnimationFrame(id);id=requestAnimationFrame(()=>{const r=root.getBoundingClientRect();draw(Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight))))})}
  addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);refresh()
  return {destroy(){removeEventListener('scroll',refresh);removeEventListener('resize',refresh);cancelAnimationFrame(id)}}}

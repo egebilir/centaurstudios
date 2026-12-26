@@ -36,7 +36,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}svg{width:20px;height:
 .kicker,.scroll,.feature small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
 .kicker,.scroll{display:flex;align-items:center;gap:15px;color:var(--gold)}.kicker:before{content:"";width:41px;height:1px;background:currentColor}
 h1,h2,#cover span{font:400 1em/.96 News,Volga,Georgia,serif;letter-spacing:-.055em}
-h1{font-size:clamp(116px,min(11.9vw,18.3svh),224px);margin:clamp(33px,4.7svh,54px) 0 18px -.04em;line-height:.77;font-weight:350}
+h1{font-size:clamp(116px,min(11.9vw,18.3svh),224px);margin:clamp(33px,4.7svh,54px) 0 18px 0;line-height:.77;font-weight:350}
 h1 em,h1 span{display:block}h1 em{font-weight:330;color:var(--gold);padding-left:.55em;margin-top:.025em}
 .copy,.note>p:not(.kicker){font-size:clamp(16px,1.25vw,22px);line-height:1.55;letter-spacing:-.015em;color:#f8f2e7dd;max-width:25.5em}
 .actions{gap:32px;margin-top:clamp(23px,3.9svh,49px)}
@@ -108,7 +108,7 @@ html:has(#reel[open]),html:has(#viewer:not([hidden])){overflow:hidden}
 .mast{height:75px}.brand{gap:7px;font-size:17px}.brand img{width:35px;height:35px}.tools{gap:8px}
 .front{justify-content:flex-start;padding:clamp(121px,17svh,185px) 0 132px;min-height:max(100svh,680px)}
 .lead{max-width:100%}.poster{object-position:70% 50%}.hero:after{background:linear-gradient(0deg,#0b0602eb,transparent 25%,#11090547 55%,#0904007a),linear-gradient(95deg,#0c0705bd,transparent)}
-h1{font-size:clamp(80px,min(24vw,13svh),138px);margin:36px 0 22px -.03em}
+h1{font-size:clamp(80px,min(24vw,13svh),138px);margin:36px 0 22px 0}
 .kicker{font-size:10px;letter-spacing:.13em;gap:10px}.kicker:before{width:30px}.copy{font-size:16px;max-width:20em;color:white;text-shadow:0 1px 5px #0008}
 .actions{gap:19px;margin-top:26px}.actions .pill{min-height:50px;padding:0 18px;gap:14px;font-size:14px}
 #watch{font-size:14px;gap:8px}#watch svg{width:32px;height:32px;padding:8px}
@@ -121,3 +121,48 @@ h1{font-size:clamp(80px,min(24vw,13svh),138px);margin:36px 0 22px -.03em}
 }
 @media(max-width:370px){.brand{font-size:15px}.tools{gap:0}.actions{gap:10px}#watch{font-size:12px}.actions .pill{font-size:13px;padding:0 13px;gap:10px}.rail .center{display:none}.contact{font-size:13px}.langs button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Studio identity and cover */
+html:has(:focus-visible){scroll-behavior:auto}
+.email{min-height:48px}
+.hero{background:#090704}
+.hero .poster{top:max(86px,11svh);left:auto;right:0;width:min(93vw,165svh);height:calc(100% - max(86px,11svh));object-position:50% top;mask-image:linear-gradient(to bottom,transparent,#000 5%,black 92%,transparent),linear-gradient(to right,transparent,#000 15%);mask-composite:intersect;transform-origin:68% 13%}
+.hero:after{background:linear-gradient(90deg,#090704 2%,#090704ad 27%,transparent 55%),linear-gradient(0deg,#090704dc,transparent 23%)}
+.copy{max-width:23em}
+.mo-pc__visual picture{height:100%;display:block}
+#work:not(.is-live) .mo-pc__visual img{height:auto;aspect-ratio:16/10}
+.end .wrap{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.end h2{max-width:9em}
+.end figure.seal{width:min(90%,63svh);height:auto;min-height:0;justify-self:center;aspect-ratio:1;position:relative;display:grid;place-items:center;overflow:visible}
+.seal img{width:100%;height:100%;transition:transform 1.2s var(--ease)}
+.seal:hover img{transform:scale(1.05)}
+@media(max-width:1100px) and (min-width:640px){
+ .hero .poster{width:100%;top:12%;height:88%;object-position:48% top}
+ .hero:after{background:linear-gradient(90deg,#090704e0 2%,#090704a3 39%,transparent 83%),linear-gradient(0deg,#090704ea,transparent 32%)}
+ h1{font-size:min(14vw,17svh)}.front{padding-top:18svh}
+}
+@media(min-width:640px) and (max-width:900px) and (orientation:portrait){
+ .hero .poster{height:70%;top:11%;object-position:49% top;mask-image:linear-gradient(0deg,transparent,#000 28%,#000 95%,transparent)}
+ .front{justify-content:flex-end;padding-bottom:19svh}
+ .hero:after{background:linear-gradient(90deg,#0907049c,transparent 78%),linear-gradient(0deg,#090704 17%,#090704b8 38%,transparent 64%)}
+}
+@media(max-width:800px){.end figure.seal{align-self:center;max-width:350px}.end .wrap{gap:24px}}
+@media(max-width:639px){
+ .hero .poster{top:76px;width:100%;height:55%;object-position:center top;mask-image:linear-gradient(to bottom,transparent,black 6%,black 60%,transparent)}
+ .hero:after{background:linear-gradient(0deg,#090704 27%,#09070495 53%,transparent 73%),linear-gradient(80deg,#090704aa,transparent 57%)}
+ .front{justify-content:flex-end;padding:35svh 0 clamp(114px,15svh,148px)}
+ .lead{max-width:100%;width:100%}h1{font-size:clamp(72px,min(23vw,11.5svh),116px);margin:24px 0 16px}
+ .copy{max-width:21em}.actions{margin-top:22px}
+ #work .mo-pc__step{gap:12px}.work h2{margin-top:22px}
+ .end .wrap{padding-top:64px}.end figure.seal{width:min(72%,320px)}
+}
+@media(max-width:360px){.actions{gap:13px}.actions .pill{padding:0 12px}.actions .pill svg{width:15px}#watch svg{width:28px;height:28px;padding:6px}}
+
+@media(min-width:1101px){.hero .poster{right:-5vw;object-position:35% top}.hero:after{background:linear-gradient(90deg,#090704 6%,#090704ad 30%,transparent 58%),linear-gradient(0deg,#090704dc,transparent 23%)}}
+@media(min-width:901px) and (max-width:1100px){.hero .poster{right:-8vw}.hero:after{background:linear-gradient(90deg,#090704 6%,#09070499 40%,transparent 68%),linear-gradient(0deg,#090704dc,transparent 23%)}}
+@media(min-width:801px){.end figure.seal{width:100%;justify-self:stretch}.end figure.seal img{max-height:68svh;object-fit:contain}.end figure.seal{aspect-ratio:auto}}
+@media(max-width:390px){.actions{gap:12px}.actions .pill{gap:10px;padding-inline:14px}#watch{gap:6px;font-size:13px}}
+@media(max-width:350px){.actions{gap:10px}.actions .pill{font-size:12px;padding-inline:10px}#watch{font-size:12px}}
+#work a:focus-visible{outline-offset:3px;scroll-margin:20px}
+#work figure a:focus-visible{outline-offset:-5px}
+#work h2 a{display:inline-flex;align-items:flex-start}
