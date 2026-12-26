@@ -45,7 +45,8 @@ for(const button of links){
 const editor=$('#editor'),commentList=$('.comments'),storageKey='centaur.kostroma.comments.v1'
 const examples=['Алексей Орлов','Анна Соколова','Дмитрий Волков'].map((name,i)=>({name,text:t['quote'+(i+1)],face:i,score:i===2?4:5}))
 const create=(tag,cls,content)=>{const el=document.createElement(tag);el.className=cls;if(content!==undefined)el.textContent=content;return el}
-let posts=[],score=5,face=3
+let posts=[],score=5,face=3,mutedReviews=new Set(),managing=false
+const reviewKey=item=>item.id||JSON.stringify([item.name,item.text,item.score,item.face])
 try{
  const saved=JSON.parse(localStorage.getItem(storageKey)||'[]')
  if(Array.isArray(saved))posts=saved.filter(p=>typeof p?.name==='string'&&typeof p.text==='string'&&[0,1,2,3].includes(p.face)&&[1,2,3,4,5].includes(p.score))
@@ -53,6 +54,7 @@ try{
 function drawComments(){
  commentList.replaceChildren()
  for(const [index,item] of posts.concat(examples).entries()){
+  if(mutedReviews.has(index<posts.length?reviewKey(item):'sample-'+(index-posts.length)))continue
   const local=index<posts.length,card=create('article','comment')
   const pic=create('div','avatar face'+item.face)
   const name=create('strong','',item.name),badge=create('small','',local?t.mine:t.sample)
@@ -92,7 +94,7 @@ $('#editor form').onsubmit=e=>{
  e.preventDefault()
  const name=$('#author').value.trim(),text=$('#message').value.trim()
  if(!name||!text){$('#privacy').textContent=t.empty;return}
- const next=[{name,text,score,face},...posts]
+ const next=[{id:'review-'+Date.now(),name,text,score,face},...posts]
  try{localStorage.setItem(storageKey,JSON.stringify(next))}catch{$('#privacy').textContent=t.failed;return}
  posts=next;drawComments();commentList.scrollTop=0;editor.close();e.target.reset();$('#privacy').textContent=t.privacy
  face=3;score=5;choose();pulse(.24)
@@ -143,6 +145,7 @@ function paint(){
   const name=row[langSlot],price=numberFormat.format(row[3])+' ₽'
   const card=create('button','stock'),art=create('span','stock-art'),image=create('span','stock-image sheet'+group)
   image.style.backgroundPosition=(row[4]*50)+'% '+(group%2*100)+'%'
+  if(row[5])image.style.background='center / contain no-repeat url("'+row[5]+'")'
   const note=create('span','stock-details'),zoom=create('span','zoom','↗')
   zoom.setAttribute('aria-hidden','true')
   art.append(image)
@@ -243,7 +246,7 @@ $('#sound').onclick=async()=>{
  await context.resume();audible=!audible
  $('#sound').setAttribute('aria-pressed',audible);ambience.gain.setTargetAtTime(audible?.065:0,context.currentTime,.09);pulse()
 }
-document.addEventListener('visibilitychange',()=>{if(context&&audible)document.hidden?context.suspend():context.resume()})
+document.addEventListener('visibilitychange',()=>{if(context&&audible)(managing||document.hidden)?context.suspend():context.resume()})
 // Time and timetable use Kostroma time even when viewed abroad.
 const clock=new Intl.DateTimeFormat('en-GB',{timeZone:s.zone,hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'})
 const weekday=new Intl.DateTimeFormat('en-US',{timeZone:s.zone,weekday:'short'})
@@ -288,6 +291,7 @@ const blades=Array.from({length:16},()=>$('#cut').appendChild(document.createEle
 const chapters=all('main section')
 let busy=false
 function show(i){
+ if(managing)return
  if(scrollY)scrollTo(0,0);scene=i;root.dataset.view=i;root.style.setProperty('--scene',i)
  const relocate=chapters.some(panel=>panel.contains(document.activeElement))
  chapters.forEach((section,k)=>{section.hidden=k!==i;section.classList.toggle('live',k===i)})
@@ -300,7 +304,7 @@ function show(i){
  }
 }
 function go(i,dir=1){
- if(busy||i===scene)return
+ if(managing||busy||i===scene)return
  pulse()
  if(frozen){show(i);return}
  busy=true
@@ -314,14 +318,14 @@ for(const b of all('[data-go]'))b.onclick=()=>go(+b.dataset.go,+b.dataset.go>sce
 const step=dir=>go((scene+dir+chapters.length)%chapters.length,dir)
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
 addEventListener('keydown',e=>{
- if(e.target.closest('input,textarea,select')||editor.open||productView.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(e.target.closest('.categories')){const i=(variants.indexOf(e.target.closest('button'))+(e.key==='ArrowRight'?1:-1)+variants.length)%variants.length;swap(i);variants[i].focus();return}if(scene===1){pageChange(page+(e.key==='ArrowRight'?1:-1),true);return}step(e.key==='ArrowRight'?1:-1)}
+ if(managing||e.target.closest('input,textarea,select')||editor.open||productView.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(e.target.closest('.categories')){const buttons=variants.filter(v=>!v.hidden);const next=buttons[(buttons.indexOf(e.target.closest('button'))+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length];swap(variants.indexOf(next));next.focus();return}if(scene===1){pageChange(page+(e.key==='ArrowRight'?1:-1),true);return}step(e.key==='ArrowRight'?1:-1)}
  if(e.key==='Escape')go(0,-1)
 })
 let start
 addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true})
 addEventListener('touchend',e=>{
- if(!start||editor.open||productView.open)return
+ if(managing||!start||editor.open||productView.open)return
  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){if(scene===1){if(e.target.closest('#samples'))pageChange(page+(dx<0?1:-1));return}step(dx>0?-1:1)}
  start=null
@@ -330,6 +334,7 @@ addEventListener('touchend',e=>{
 const canvas=$('#rain'),ctx=canvas.getContext('2d')
 let w,h,last=0,mx=0,my=0,px=0,py=0,drops=[],sparks=[]
 function resize(){
+ if(managing)return
  const dpi=Math.min(devicePixelRatio,1.5)
  w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=w*dpi;canvas.height=h*dpi;ctx.scale(dpi,dpi)
  drops=Array.from({length:Math.min(290,w*h/3800)},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()}))
@@ -364,7 +369,7 @@ function draw(now){
 }
 setFrozen(frozen)
 function entrance(){
- if(frozen)return
+ if(frozen||managing)return
  $('.world').animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:1800,easing:'cubic-bezier(.12,.76,.28,1)'})
  burst()
 }
@@ -380,5 +385,39 @@ $('.stage').addEventListener('pointerup',e=>{
  const ripple=wave.animate([{opacity:.95,transform:'scale(.06)'},{opacity:0,transform:'scale(1.7)'}],{duration:720,easing:'ease-out'})
  ripple.onfinish=()=>wave.remove()
 })
+if(window.mountShopPanel)window.mountShopPanel({
+ lang,t,s,slot:langSlot,
+ readReviews:()=>[...posts.map(item=>({...item,id:reviewKey(item)})),...examples.map((item,k)=>({...item,id:'sample-'+k,sample:true}))],
+ apply(data,names){
+  inventory.splice(0,inventory.length,...data.items.filter(item=>item.visible&&data.groups[item.group].visible))
+  for(let i=0;i<names.length;i++){
+   const button=variants[i+1]
+   button.hidden=!data.groups[i].visible
+   t[button.dataset.category]=names[i]
+   button.querySelector('span').textContent=names[i]
+  }
+  if(variants[current].hidden)current=0
+  variants.forEach((v,i)=>v.setAttribute('aria-pressed',i===current))
+  paint()
+  s.schedule=data.schedule;selectDay(selected)
+  mutedReviews=new Set(data.muted);drawComments()
+ },
+ setMode(on){
+  managing=on;$('.stage').hidden=on;$('.skip').hidden=on
+  if(on){cancelAnimationFrame(frame);context?.suspend()}
+  else{
+   resize()
+   if(!frozen){cancelAnimationFrame(frame);last=0;frame=requestAnimationFrame(draw)}
+   if(audible)context?.resume()
+  }
+ },
+ visit(i){
+  if(i===1){field.value='';ordering.value='normal';swap(0)}
+  if(i===3)selectDay(today)
+  show(i)
+  $('#main').focus({preventScroll:true})
+ }
+})
+
 if(self===top)entrance()
 })()
