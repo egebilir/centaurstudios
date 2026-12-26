@@ -100,25 +100,49 @@ $('#editor form').onsubmit=e=>{
 
 const variants=all('.categories button'),productView=$('#item-view')
 const langSlot=['ru','tr','en'].indexOf(lang)
-t.showcase=['Цены для примера','Örnek fiyatlar','Sample prices'][langSlot]
+const labels={
+ ru:['Цены для примера','Все','Поиск','Порядок','По умолчанию','Сначала дешевле','Сначала дороже','По названию','На странице','Предыдущая страница','Следующая страница','Ничего не найдено','Сбросить фильтры','Страница','Адрес','Каталог'],
+ tr:['Örnek fiyatlar','Tümü','Ürün ara','Sırala','Varsayılan','Önce en ucuz','Önce en pahalı','Ada göre','Sayfa başına','Önceki sayfa','Sonraki sayfa','Ürün bulunamadı','Filtreleri temizle','Sayfa','Konum','Katalog'],
+ en:['Sample prices','All','Search','Sort by','Default order','Price, low to high','Price, high to low','Name A–Z','Per page','Previous page','Next page','No products found','Clear filters','Page','Location','Catalogue']
+}
+'showcase all search sort normal asc desc abc perPage prevPage nextPage emptyList reset page store catalog'.split(' ').forEach((key,i)=>t[key]=labels[lang][i])
 $('.categories').setAttribute('aria-label',t.products)
 $('#item-view .dismiss').setAttribute('aria-label',t.close)
 $('#item-view .dismiss').onclick=()=>productView.close()
 productView.onclick=e=>{if(e.target===productView)productView.close()}
 const numberFormat=new Intl.NumberFormat(lang==='ru'?'ru-RU':lang,{useGrouping:true})
-let current=-1
-function swap(index){
- if(index===current)return
- const initial=current===-1
- current=index
- variants.forEach((v,i)=>v.setAttribute('aria-pressed',i===index))
- const list=$('#samples')
- list.setAttribute('aria-label',t[variants[index].dataset.category])
- list.replaceChildren()
- for(const [i,row] of s.catalogue[index].entries()){
+const field=$('#query'),ordering=$('#ordering'),perPage=$('#per-page'),pages=$('#pages'),list=$('#samples')
+field.placeholder=t.search;field.setAttribute('aria-label',t.search)
+ordering.setAttribute('aria-label',t.sort)
+perPage.setAttribute('aria-label',t.perPage)
+const inventory=s.catalogue.flatMap((rows,group)=>rows.map(row=>({row,group})))
+let current=0,page=1,totalPages=1,boot=true
+const normalized=str=>str.normalize('NFKC').toLocaleLowerCase(lang).replaceAll('ё','е').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+function pageChange(n,focus=false){
+ if(n<1||n>totalPages||n===page)return
+ page=n;paint();pulse(.13)
+ if(focus)$('#samples').focus({preventScroll:true})
+ if(scrollY>0)scrollTo({top:0,behavior:frozen?'instant':'smooth'})
+}
+function paint(){
+ const size=+perPage.value,terms=normalized(field.value).split(' ')
+ const results=inventory.filter(({row,group})=>{
+  if(current&&group!==current-1)return false
+  const corpus=normalized(row.slice(0,3).join(' ')+' '+t[variants[group+1].dataset.category])
+  return terms.every(q=>corpus.includes(q))
+ })
+ if(ordering.value==='abc')results.sort((a,b)=>a.row[langSlot].localeCompare(b.row[langSlot],lang,{numeric:true}))
+ else if(ordering.value!=='normal')results.sort((a,b)=>(a.row[3]-b.row[3])*(ordering.value==='asc'?1:-1))
+ totalPages=Math.max(1,Math.ceil(results.length/size));page=Math.min(page,totalPages)
+ const start=(page-1)*size,end=Math.min(results.length,start+size)
+ $('#range').textContent=(results.length?start+1+'–'+end:'0')+' / '+results.length
+ list.setAttribute('aria-label',t[variants[current].dataset.category])
+ list.replaceChildren();$('#no-results').hidden=!!results.length
+ list.hidden=!results.length
+ for(const [i,{row,group}] of results.slice(start,end).entries()){
   const name=row[langSlot],price=numberFormat.format(row[3])+' ₽'
-  const card=create('button','stock'),art=create('span','stock-art'),image=create('span','stock-image sheet'+index)
-  image.style.backgroundPosition=(row[4]*50)+'% '+(index%2*100)+'%'
+  const card=create('button','stock'),art=create('span','stock-art'),image=create('span','stock-image sheet'+group)
+  image.style.backgroundPosition=(row[4]*50)+'% '+(group%2*100)+'%'
   const note=create('span','stock-details'),zoom=create('span','zoom','↗')
   zoom.setAttribute('aria-hidden','true')
   art.append(image)
@@ -126,19 +150,43 @@ function swap(index){
   card.append(art,note,zoom)
   card.setAttribute('aria-haspopup','dialog')
   card.onclick=()=>{
-   $('#item-name').textContent=name
-   $('#item-price').textContent=price
+   $('#item-name').textContent=name;$('#item-price').textContent=price
    $('#item-photo').replaceChildren(image.cloneNode())
-   productView.showModal()
-   pulse(.12)
+   productView.showModal();pulse(.12)
   }
   list.append(card)
-  if(!initial&&!frozen)card.animate([{opacity:.1,transform:'translateY(18px)',clipPath:'inset(0 0 90% 0)'},{opacity:1,transform:'none',clipPath:'inset(0)'}],{duration:420,delay:i*65,easing:'cubic-bezier(.15,.83,.25,1)',fill:'backwards'})
+  if(!boot&&!frozen&&document.activeElement!==field)card.animate([{opacity:.1,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:280,delay:Math.min(i,7)*32,easing:'ease-out',fill:'backwards'})
  }
- if(!initial)pulse(.18)
+ pages.replaceChildren()
+ function pageButton(text,label,n){
+  const button=create('button','',text)
+  button.setAttribute('aria-label',label)
+  if(n===page){button.setAttribute('aria-current','page')}
+  button.disabled=n<1||n>totalPages
+  button.onclick=e=>pageChange(n,!e.detail)
+  pages.append(button)
+ }
+ pages.hidden=totalPages===1
+ if(totalPages===1)return
+ pageButton('←',t.prevPage,page-1)
+ const from=Math.min(Math.max(1,page-1),Math.max(1,totalPages-2)),to=Math.min(totalPages,from+2)
+ if(totalPages>4&&from>1){pageButton('1',t.page+' 1',1);if(from>2)pages.append(create('span','','…'))}
+ for(let i=totalPages<=4?1:from;i<=(totalPages<=4?totalPages:to);i++)pageButton(String(i),t.page+' '+i,i)
+ if(totalPages>4&&to<totalPages){if(to<totalPages-1)pages.append(create('span','','…'));pageButton(String(totalPages),t.page+' '+totalPages,totalPages)}
+ pageButton('→',t.nextPage,page+1)
+}
+function swap(index){
+ current=index;page=1
+ variants.forEach((v,i)=>v.setAttribute('aria-pressed',i===index))
+ paint()
+ if(!boot)pulse(.14)
 }
 variants.forEach((v,i)=>v.onclick=()=>swap(i))
-swap(0)
+field.oninput=ordering.onchange=()=>{page=1;paint()}
+perPage.onchange=()=>{page=1;paint();if(scrollY>0)scrollTo({top:0,behavior:frozen?'instant':'smooth'})}
+$('#reset-list').onclick=()=>{field.value='';ordering.value='normal';swap(0);field.focus()}
+swap(0);boot=false
+
 
 
 t.city=s.city[lang];t.address=s.address[lang];t.shop=t.city+' · '+t.country
@@ -266,8 +314,8 @@ for(const b of all('[data-go]'))b.onclick=()=>go(+b.dataset.go,+b.dataset.go>sce
 const step=dir=>go((scene+dir+chapters.length)%chapters.length,dir)
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
 addEventListener('keydown',e=>{
- if(editor.open||productView.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(e.target.closest('.categories')){const i=(variants.indexOf(e.target.closest('button'))+(e.key==='ArrowRight'?1:-1)+variants.length)%variants.length;swap(i);variants[i].focus();return}step(e.key==='ArrowRight'?1:-1)}
+ if(e.target.closest('input,textarea,select')||editor.open||productView.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(e.target.closest('.categories')){const i=(variants.indexOf(e.target.closest('button'))+(e.key==='ArrowRight'?1:-1)+variants.length)%variants.length;swap(i);variants[i].focus();return}if(scene===1){pageChange(page+(e.key==='ArrowRight'?1:-1),true);return}step(e.key==='ArrowRight'?1:-1)}
  if(e.key==='Escape')go(0,-1)
 })
 let start
@@ -275,7 +323,7 @@ addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{p
 addEventListener('touchend',e=>{
  if(!start||editor.open||productView.open)return
  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
- if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){if(scene===1&&e.target.closest('#samples'))swap((current+(dx<0?1:-1)+variants.length)%variants.length);else step(dx>0?-1:1)}
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){if(scene===1){if(e.target.closest('#samples'))pageChange(page+(dx<0?1:-1));return}step(dx>0?-1:1)}
  start=null
 },{passive:true})
 // Project a separate layer of wind-driven rain and sparks over the key art.

@@ -9,9 +9,9 @@
 <meta property="og:title" content="Vape Shop · Кострома"><meta property="og:type" content="website">
 <meta property="og:image" content="https://centaurstudios.online/demo/kostroma-vape/experience/ronin.webp">
 <meta property="og:description" content="Демо от Centaur Studios">
-<link rel="preload" as="image" href="ronin.webp"><link rel="stylesheet" href="night.css?v=3">
+<link rel="preload" as="image" href="ronin.webp"><link rel="stylesheet" href="night.css?v=4">
 <script>if(self===top && location.pathname.includes("/demo/kostroma-vape/experience") && location.protocol!=="file:") location.replace('../'+location.search);</script>
-<script defer src="shop.js?v=3"></script><script defer src="night.js?v=3"></script>
+<script defer src="shop.js?v=4"></script><script defer src="night.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">К содержанию</a>
@@ -49,16 +49,22 @@
 <button class="status" data-go="3"><i></i><span data-status></span></button></div>
 </section>
 <section id="showcase" hidden>
-<div class="catalog-copy">
-<div class="label"><i></i><span data-t="showcase">Демо витрины</span></div>
-<h2><span data-t="placeholder">Здесь будут</span> <em data-t="yours">ваши товары</em></h2>
-<div class="categories" role="group">
+<div class="catalog-title"><div><h2 data-t="catalog">Каталог</h2><p><span data-t="placeholder"></span> <span data-t="yours"></span> · <span data-t="showcase"></span></p></div>
+<div class="find-tools"><label class="searchbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input id="query" type="search" autocomplete="off"></label>
+<select id="ordering"><option value="normal" data-t="normal"></option><option value="asc" data-t="asc"></option><option value="desc" data-t="desc"></option><option value="abc" data-t="abc"></option></select></div></div>
+<div class="catalog-tabs"><div class="categories" role="group">
+<button aria-pressed="true" aria-controls="samples" data-category="all"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-t="all"></span></button>
 <button aria-pressed="true" aria-controls="samples" data-category="devices"><svg viewBox="0 0 24 24"><path d="M7 8h10v13H7zM8 8V5h8v3m-6-3V2h4v3M10 12h4"/></svg><span data-t="devices">Устройства</span></button>
 <button aria-pressed="false" aria-controls="samples" data-category="liquids"><svg viewBox="0 0 24 24"><path d="M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12zM9 14q0 3 3 3"/></svg><span data-t="liquids">Жидкости</span></button>
 <button aria-pressed="false" aria-controls="samples" data-category="tobacco"><svg viewBox="0 0 24 24"><path d="M3 5h18l-3 7-5 2v4l4 2H7l4-2v-4l-5-2zM5 8h14"/></svg><span data-t="tobacco"></span></button>
-<button aria-pressed="false" aria-controls="samples" data-category="misc"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-t="misc"></span></button>
-</div></div>
-<div class="products" role="group" id="samples"></div>
+<button aria-pressed="false" aria-controls="samples" data-category="misc"><svg viewBox="0 0 24 24"><path d="M3 12h3m4 0h4m4 0h3"/></svg><span data-t="misc"></span></button>
+</div><span id="range" role="status"></span></div>
+<div class="products" role="group" tabindex="-1" id="samples"></div>
+<div id="no-results" hidden><span data-t="emptyList"></span><button id="reset-list" data-t="reset"></button></div>
+<div class="catalog-end">
+<label class="count"><span data-t="perPage"></span><select id="per-page"><option>8</option><option>12</option><option>24</option></select></label>
+<div id="pages"></div>
+<div class="utility-links"><button data-go="2"><svg><use href="#pin"/></svg><span data-t="store"></span></button><button data-go="3"><svg><use href="#time"/></svg><span data-t="hours"></span></button></div></div>
 </section>
 <dialog id="item-view" aria-labelledby="item-name"><div class="item-wrap">
 <div class="dialogtop"><div class="label"><i></i><span data-t="showcase"></span></div><button type="button" class="dismiss">×</button></div>
