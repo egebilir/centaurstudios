@@ -1,0 +1,205 @@
+(()=>{
+'use strict'
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],root=document.documentElement
+const texts={
+ ru:['К содержанию','Главная','Локация','Часы работы','Звук','Россия','Концепт','Посмотреть адрес','Часы работы','Пример локации','Скопировать адрес','Скопировано','Карта центра','Пример графика','Выходной','Сегодня','Предыдущая сцена','Следующая сцена','Пауза','Включить анимацию','Цвет неона','Лёд','Закат','Лазер','Показать адрес','Маршрут','Местное время','График на неделю','ДЕМО'],
+ en:['Skip to content','Home','Location','Hours','Sound','Russia','Concept','View location','Opening hours','Sample location','Copy address','Copied','City map','Sample hours','Closed','Today','Previous scene','Next scene','Pause motion','Enable motion','Neon colour','Ice','Sunset','Laser','Show address','Directions','Local time','Weekly hours','DEMO'],
+ tr:['İçeriğe geç','Ana sayfa','Konum','Saatler','Ses','Rusya','Konsept','Konumu gör','Çalışma saatleri','Örnek konum','Adresi kopyala','Kopyalandı','Merkez haritası','Örnek saatler','Kapalı','Bugün','Önceki sahne','Sonraki sahne','Hareketi durdur','Hareketi aç','Neon rengi','Buz','Gün batımı','Lazer','Adresi göster','Yol tarifi','Yerel saat','Haftalık saatler','DEMO']
+}
+const choice=new URLSearchParams(location.search).get('lang')
+const lang=Object.hasOwn(texts,choice)?choice:'ru',s=window.shop
+root.lang=lang
+const t=Object.fromEntries('skip home place hours audio country concept find business loc copy done route local closed today prev next pause play neon ice sunset laser show directions zone week demo'.split(' ').map((k,i)=>[k,texts[lang][i]]))
+t.city=s.city[lang];t.address=s.address[lang];t.shop=t.city+' · '+t.country
+if(!s.sample){t.loc=t.place;t.route=t.directions;t.local=t.zone;t.concept=s.brand}
+for(const el of all('[data-t]'))el.textContent=t[el.dataset.t]
+if(s.sample)$('#place em').textContent=s.landmark[lang]
+document.title=s.brand+' · '+t.city+' — '+t.demo
+$('#hours h2').textContent=t.business
+$('#map').href=s.map
+for(const el of all('h1,.logo'))el.setAttribute('aria-label',s.brand)
+if(s.logo){const im=new Image();im.src=s.logo;im.alt=s.brand;$('h1').replaceChildren(im)}
+else if(s.brand!=='Vape Shop'){$('h1').textContent=s.brand;$('h1').classList.add('alternate')}
+if(s.brand!=='Vape Shop')$('.logo').textContent=s.brand
+$('.days').setAttribute('aria-label',t.week)
+$('.tints').setAttribute('aria-label',t.neon)
+for(const [i,b] of all('button[data-tint]').entries()){
+ b.title=[t.ice,t.sunset,t.laser][i];b.setAttribute('aria-label',b.title)
+ b.onclick=()=>{
+  root.dataset.tint=i
+  for(const a of all('button[data-tint]'))a.setAttribute('aria-pressed',a===b)
+  pulse(.18);burst()
+ }
+}
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+let frozen=motion.matches,scene=0,frame,context,ambience,audible=false
+function buttonLabel(q,label){$(q).title=label;$(q).setAttribute('aria-label',label)}
+buttonLabel('#prev',t.prev);buttonLabel('#next',t.next)
+function setFrozen(yes){
+ frozen=yes;root.classList.toggle('freeze',yes)
+ $('#motion path').setAttribute('d',yes?'M7 4L20 12 7 20Z':'M8 5v14M16 5v14')
+ buttonLabel('#motion',yes?t.play:t.pause)
+ if(yes){cancelAnimationFrame(frame);$('.world').style.cssText='';document.getAnimations().forEach(a=>a.effect?.getTiming().iterations!==Infinity && a.finish());ctx.clearRect(0,0,w,h)}
+ else{last=0;cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
+}
+$('#motion').onclick=()=>setFrozen(!frozen)
+motion.addEventListener('change',()=>setFrozen(motion.matches))
+// Filtered noise for rain and short synthetic switch sweeps. Silence until explicitly enabled.
+function pulse(len=.38){
+ if(!audible)return
+ const now=context.currentTime,osc=context.createOscillator(),gain=context.createGain()
+ osc.type='triangle';osc.frequency.setValueAtTime(380,now);osc.frequency.exponentialRampToValueAtTime(48,now+len)
+ gain.gain.setValueAtTime(.055,now);gain.gain.exponentialRampToValueAtTime(.0001,now+len)
+ osc.connect(gain).connect(context.destination);osc.start(now);osc.stop(now+len)
+}
+$('#sound').onclick=async()=>{
+ if(!context){
+  context=new AudioContext()
+  const noise=context.createBuffer(1,context.sampleRate*3,context.sampleRate),data=noise.getChannelData(0)
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+  const src=context.createBufferSource(),filter=context.createBiquadFilter()
+  ambience=context.createGain();ambience.gain.value=0;filter.type='lowpass';filter.frequency.value=1050
+  src.buffer=noise;src.loop=true;src.connect(filter).connect(ambience).connect(context.destination);src.start()
+ }
+ await context.resume();audible=!audible
+ $('#sound').setAttribute('aria-pressed',audible);ambience.gain.setTargetAtTime(audible?.065:0,context.currentTime,.09);pulse()
+}
+document.addEventListener('visibilitychange',()=>{if(context&&audible)document.hidden?context.suspend():context.resume()})
+// Time and timetable use Kostroma time even when viewed abroad.
+const clock=new Intl.DateTimeFormat('en-GB',{timeZone:s.zone,hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'})
+const weekday=new Intl.DateTimeFormat('en-US',{timeZone:s.zone,weekday:'short'})
+let today=-1,selected=-1
+function range(i){return s.schedule[i]?.join(' – ')||t.closed}
+function selectDay(i){
+ selected=i
+ all('.days button').forEach((el,k)=>{el.setAttribute('aria-pressed',i===k);el.classList.toggle('today',k===today)})
+ $('#interval').textContent=range(i)
+ $('#day').textContent=i===today?t.today:$('.days').children[i].title
+ if(!frozen) $('.schedule').animate([{opacity:.25,transform:'translateX(12px)'},{opacity:1,transform:'none'}],{duration:280})
+}
+for(let i=0;i<7;i++){
+ const btn=document.createElement('button'),date=new Date(2024,0,1+i)
+ btn.textContent=date.toLocaleDateString(lang,{weekday:'short'}).toUpperCase().replace('.','')
+ btn.title=date.toLocaleDateString(lang,{weekday:'long'});btn.setAttribute('aria-label',btn.title)
+ btn.onclick=()=>{pulse(.1);selectDay(i)};$('.days').append(btn)
+}
+for(let i=0;i<120;i++){
+ const mark=document.createElementNS('http://www.w3.org/2000/svg','path')
+ mark.setAttribute('d',i%5?'M200 14v8':'M200 9v22');mark.setAttribute('transform','rotate('+i*3+' 200 200)');$('#ticks').append(mark)
+}
+function tick(){
+ const d=new Date(),str=clock.format(d),day=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(weekday.format(d))
+ if(day!==today){
+  today=day;selectDay(today)
+  $('[data-status]').textContent=s.sample?t.hours:t.today+' '+range(today)
+ }
+ for(const time of all('[data-clock]'))time.textContent=str
+ if(!frozen)$('#hand').setAttribute('transform','rotate('+Number(str.slice(-2))*6+' 200 200)')
+}
+tick();setInterval(tick,1000)
+let copyTimer
+$('#duplicate').onclick=async()=>{
+ const span=$('#duplicate span'),address=t.city+', '+$('#place em').textContent
+ try{await navigator.clipboard.writeText(address);span.textContent=t.done}
+ catch{span.textContent=address;const r=document.createRange();r.selectNodeContents(span);getSelection().removeAllRanges();getSelection().addRange(r)}
+ clearTimeout(copyTimer);copyTimer=setTimeout(()=>span.textContent=t.copy,2300)
+}
+// Overlapping electronic shutter strips mask the change of scene.
+const blades=Array.from({length:16},()=>$('#cut').appendChild(document.createElement('i')))
+const chapters=all('main section')
+let busy=false
+function show(i){
+ scene=i;root.dataset.view=i;root.style.setProperty('--scene',i)
+ const relocate=chapters.some(panel=>panel.contains(document.activeElement))
+ chapters.forEach((section,k)=>{section.hidden=k!==i;section.classList.toggle('live',k===i)})
+ all('nav button').forEach((button,k)=>{if(k===i)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')})
+ $('#num').textContent='0'+(i+1)
+ if(relocate)$('#main').focus({preventScroll:true})
+ if(!frozen){
+  $('.world').animate([{transform:'scale(1.24)',filter:'brightness(1.45)'},{transform:'scale(1)',filter:'brightness(1)'}],{duration:1050,easing:'cubic-bezier(.15,.83,.25,1)'})
+  burst()
+ }
+}
+function go(i,dir=1){
+ if(busy||i===scene)return
+ pulse()
+ if(frozen){show(i);return}
+ busy=true
+ blades.forEach((el,k)=>{
+  const side=(k%4===0?-1:1)*dir
+  el.animate([{transform:'translateX('+(-side*110)+'%)'},{transform:'translateX(0)',offset:.37},{transform:'translateX(0)',offset:.61},{transform:'translateX('+(side*110)+'%)'}],{duration:586,delay:(k*37)%95,easing:'linear'})
+ })
+ setTimeout(()=>show(i),325);setTimeout(()=>busy=false,690)
+}
+for(const b of all('[data-go]'))b.onclick=()=>go(+b.dataset.go,+b.dataset.go>scene?1:-1)
+const step=dir=>go((scene+dir+3)%3,dir)
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+ if(e.key==='Escape')go(0,-1)
+})
+let start
+addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true})
+addEventListener('touchend',e=>{
+ if(!start)return
+ const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)step(dx>0?-1:1)
+ start=null
+},{passive:true})
+// Project a separate layer of wind-driven rain and sparks over the key art.
+const canvas=$('#rain'),ctx=canvas.getContext('2d')
+let w,h,last=0,mx=0,my=0,px=0,py=0,drops=[],sparks=[]
+function resize(){
+ const dpi=Math.min(devicePixelRatio,1.5)
+ w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=w*dpi;canvas.height=h*dpi;ctx.scale(dpi,dpi)
+ drops=Array.from({length:Math.min(290,w*h/3800)},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()}))
+}
+resize();new ResizeObserver(resize).observe(canvas)
+addEventListener('pointermove',e=>{mx=e.clientX/w-.5;my=e.clientY/h-.5})
+function burst(){
+ if(frozen)return
+ sparks=Array.from({length:95},()=>({x:w*.66,y:h*.4,vx:Math.random()*26-13,vy:Math.random()*20-10,a:Math.random()}))
+}
+function draw(now){
+ frame=requestAnimationFrame(draw)
+ if(now-last<20)return
+ const dt=Math.min(2.5,(now-last)/16.67);last=now
+ px+=(mx-px)*.075;py+=(my-py)*.075
+ $('.world').style.setProperty('--x',(-px*w*.021)+'px');$('.world').style.setProperty('--y',(-py*h*.019)+'px')
+ ctx.clearRect(0,0,w,h)
+ ctx.strokeStyle='#c0faff'
+ for(const d of drops){
+  const v=6+d.z*15,wind=.75+px*1.6
+  d.y+=dt*v;d.x-=dt*wind
+  if(d.y>h+35||d.x<0){d.y=-35;d.x=Math.random()*w}
+  ctx.globalAlpha=.05+d.z*.21;ctx.lineWidth=.4+d.z*.72
+  ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x+wind*1.3,d.y-v*1.3);ctx.stroke()
+ }
+ sparks=sparks.filter(p=>p.a>0)
+ for(const p of sparks){
+  p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.09*dt;ctx.globalAlpha=p.a;p.a-=.019*dt
+  ctx.strokeStyle=p.vx>0?'#ff3ba1':'#23faff';ctx.lineWidth=1.5
+  ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+p.vx,p.y+p.vy);ctx.stroke()
+ }
+}
+setFrozen(frozen)
+function entrance(){
+ if(frozen)return
+ $('.world').animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:1800,easing:'cubic-bezier(.12,.76,.28,1)'})
+ burst()
+}
+addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data==='studio-enter')entrance()})
+// A tap on the illuminated surface sends out an extra short shockwave.
+$('.stage').addEventListener('pointerup',e=>{
+ if(frozen||busy||e.target.closest('button,a,header,footer,section'))return
+ burst();pulse(.15)
+ for(const spark of sparks){spark.x=e.clientX;spark.y=e.clientY+scrollY}
+ const wave=document.createElement('span')
+ wave.className='wave';wave.style.left=e.clientX+'px';wave.style.top=(e.clientY+scrollY)+'px'
+ $('.world').append(wave)
+ const ripple=wave.animate([{opacity:.95,transform:'scale(.06)'},{opacity:0,transform:'scale(1.7)'}],{duration:720,easing:'ease-out'})
+ ripple.onfinish=()=>wave.remove()
+})
+if(self===top)entrance()
+})()

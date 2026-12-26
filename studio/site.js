@@ -6,6 +6,12 @@ ru:{skip:'К содержанию',work:'Портфолио',studio:'Студи�
 tr:{skip:'İçeriğe geç',work:'Portföy',studio:'Stüdyo',contact:'İletişim',type:'Bağımsız dijital stüdyo',intro:'Web siteleri, mobil uygulamalar ve oyunlar tasarlayıp geliştiriyoruz.',discover:'Projeleri keşfet',film:'Sula filmi',scroll:'Aşağı kaydır',featured:'Canlı demo',project:'Sula',place:'Portföy · Kostroma, Rusya',concept:'Bağımsız konsept tasarım',entrance:'Restorana ilk bakış',entranceP:'İlk ekranda tarihi, saati ve kişi sayısını seçin.',seat:'İki kişilik bir masa',seatP:'Salonun üç farklı köşesini karşılaştırıp akşamınızı geçirmek istediğiniz yeri seçin.',invite:'Kişisel davetiye',inviteP:'Volga manzaralı karta bir isim ve birkaç satır ekleyin.',launch:'Canlı demoyu aç',ending:'Aklınızda bir proje mi var?',about:'Bir web sitesi, mobil uygulama ya da oyun için fikrinizi paylaşın. Önce birlikte deneyebileceğimiz çalışan bir prototip hazırlayalım.',ask:'Stüdyoya yazın.',copy:'Adresi kopyala',backtop:'Başa dön',return:'Portföy',copied:'Kopyalandı',language:'Dil seçin',title:'Bağımsız dijital stüdyo',demo:'DEMO',play:'Oynat',pause:'Duraklat',close:'Kapat',menu:'Menü'},
 en:{language:'Select language',copied:'Copied',title:'Independent digital studio',demo:'DEMO',pause:'Pause',play:'Play',close:'Close',menu:'Menu'}
 }
+words.ru.vape='Вейп-шоп';words.ru.vapeDesc='Ночная Кострома под дождём. Выберите цвет неона, включите звук и посмотрите на город с высоты.'
+words.tr.vape='Vape Shop';words.tr.vapeDesc='Kostroma’da yağmurlu bir gece. Neon rengini seçin, sesi açın ve şehri yukarıdan görün.'
+const night='/demo/kostroma-vape/'
+const route=()=>location.pathname.replace(/index\.html$/,'')
+const project=()=>route()===night?'vape':'project'
+const experience=()=>project()==='vape'?night+'experience/index.html?lang='+lang():path+(lang()==='ru'?'index':lang())+'.html'
 const lang=()=>document.documentElement.lang
 for(const el of all('[data-i]'))words.en[el.dataset.i]=el.textContent
 const w=key=>words[lang()][key]
@@ -44,10 +50,12 @@ function translate(){
  }
  $('#burger').setAttribute('aria-label',w('menu'));$('#stop').setAttribute('aria-label',w('close'))
  $('#mark').dataset.word=w('demo')
- document.title=(active?w('project')+' · '+w('demo')+' — Centaur Studios':'Centaur Studios — '+w('title'))
+ $('.rail .center span').textContent=active?w(project()):w('project')
+ if(active)$('#cover span').textContent=w(project())
+ document.title=(active?w(project())+' · '+w('demo')+' — Centaur Studios':'Centaur Studios — '+w('title'))
  if(frame&&frame.dataset.lang!==lang()){
-  frame.dataset.lang=lang();frame.title=w('project')+' · '+w('demo')
-  frame.contentWindow.location.replace(path+(lang()==='ru'?'index':lang())+'.html')
+  frame.dataset.lang=lang();frame.title=w(project())+' · '+w('demo')
+  frame.contentWindow.location.replace(experience())
  }
 }
 addEventListener('studio-language',translate);translate()
@@ -63,12 +71,16 @@ function transitionTo(enter,source){
  cover.hidden=false
  if(enter){
    opener=source
+   const city=project()==='vape'
+   viewer.classList.toggle('neon',city)
+   cover.classList.toggle('neon',city)
+   $('#cover img').src=city?night+'experience/ronin-sm.webp':'/studio/v0-sm.webp'
    home.inert=true
    viewer.hidden=false
    frame=document.createElement('iframe')
    frame.setAttribute('allow','clipboard-write')
-   frame.src=path+(lang()==='ru'?'index':lang())+'.html'
-   frame.dataset.lang=lang();frame.title=w('project')+' · '+w('demo')
+   frame.src=experience()
+   frame.dataset.lang=lang();frame.title=w(project())+' · '+w('demo')
    $('.window').append(frame)
    viewer.style.visibility='hidden'
  }else{
@@ -78,7 +90,7 @@ function transitionTo(enter,source){
  const go=cover.animate(enter?[{clipPath:box},{clipPath:full}]:[{opacity:1},{opacity:0}],{duration,easing:'cubic-bezier(.76,0,.19,1)',fill:'forwards'})
  go.onfinish=()=>{
    if(transition!==seq)return
-   if(enter){viewer.style.visibility='visible';if(source)$('#back').focus({preventScroll:true})
+   if(enter){viewer.style.visibility='visible';if(project()==='vape')frame.contentWindow.postMessage('studio-enter',location.origin);if(source)$('#back').focus({preventScroll:true})
      const fade=cover.animate([{opacity:1},{opacity:0}],{duration:duration*.6,fill:'forwards'})
      fade.onfinish=()=>{if(transition===seq)cover.hidden=true}
    }else{cover.hidden=true;opener?.focus({preventScroll:true})}
@@ -87,17 +99,17 @@ function transitionTo(enter,source){
 for(const el of all('.open'))el.onclick=e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
  e.preventDefault()
- history.pushState({fromStudio:true},'',here+location.search)
+ history.pushState({fromStudio:true},'',el.pathname+location.search)
  transitionTo(true,el)
 }
 $('#back').onclick=e=>{
  e.preventDefault()
  if(history.state?.fromStudio){history.back();return}
- history.replaceState(null,'','/'+location.search+'#work')
+ const section=project()==='vape'?'#kostroma':'#work'; history.replaceState(null,'','/'+location.search+section)
  transitionTo(false)
- $('#work').scrollIntoView({behavior:'instant'})
+ $(section).scrollIntoView({behavior:'instant'})
 }
-const inDemo=()=>location.pathname.replace(/index\.html$/,'')===here
+const inDemo=()=>[here,night].includes(route())
 addEventListener('popstate',()=>transitionTo(inDemo()))
 if(inDemo())transitionTo(true)
 $('#copy').onclick=async()=>{
