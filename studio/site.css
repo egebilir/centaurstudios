@@ -176,7 +176,7 @@ html:has(:focus-visible){scroll-behavior:auto}
 .featured-pair{display:flex;gap:12px}
 .featured-pair .feature{flex:1}
 .featured-pair span{white-space:nowrap}
-.featured-pair .feature:last-child img{object-position:77% center}
+.featured-pair .feature:not(:first-child) img{object-position:77% center}
 .shop{display:grid;align-items:center;border-top:1px solid #dbcdbb}
 .shop-layout{display:grid;grid-template-columns:4fr 6fr;gap:4vw;align-items:center}
 .shop h2{font-size:clamp(54px,6.6vw,128px)}
@@ -205,3 +205,33 @@ html:has(:focus-visible){scroll-behavior:auto}
  .shop .pill{width:100%}.shop{min-height:90svh}
 }
 
+
+#cover.clay span{font-size:clamp(62px,13vw,200px)}
+#cover.clay img{object-position:70% center}
+#oborot .shop-preview:after{background:linear-gradient(108deg,transparent 35%,#ffd1aa38,transparent 58%)}
+@media(min-width:851px){
+ #oborot .shop-layout{grid-template-columns:6fr 4fr}
+ #oborot .shop-preview{grid-area:1/1}
+}
+@media(max-width:1399px){
+ .featured-pair .feature{gap:12px;padding-right:14px;min-height:70px}
+ .featured-pair .feature>svg{margin:0}
+ .featured-pair .feature span{font-size:25px}
+ .featured-pair .thumb{width:72px;height:53px}
+}
+@media(max-width:1100px){
+ .base .scroll{display:none}
+ .featured-pair{width:100%}
+ .featured-pair .feature{padding:7px;gap:8px;min-width:0}
+ .featured-pair .feature span{font-size:clamp(19px,2.4vw,25px)}
+ .featured-pair .feature .thumb{width:31%;height:50px}
+ .featured-pair .feature>svg{margin-left:auto;width:16px}
+}
+@media(max-width:740px){
+ .featured-pair .feature>svg{display:none}
+ .featured-pair .feature{padding:0;position:relative;overflow:hidden;justify-content:center;min-height:72px}
+ .featured-pair .feature .thumb{position:absolute;inset:0;width:100%;height:100%;opacity:.68}
+ .featured-pair .feature .thumb+div{position:relative;text-align:center;background:linear-gradient(transparent,#090402db);align-self:stretch;width:100%;padding-top:35px}
+ .featured-pair .feature span{font-size:clamp(15px,4.4vw,22px)}
+ .featured-pair .feature small{display:none}
+}

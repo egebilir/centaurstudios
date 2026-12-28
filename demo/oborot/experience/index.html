@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<script>if(top===self)location.replace('/demo/oborot/'+location.search)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Оборот · Кострома</title>
+<link rel="preload" href="wheel.webp" as="image">
+<link rel="stylesheet" href="clay.css">
+<script defer src="atelier.js"></script>
+<script defer src="vase.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="pot" viewBox="0 0 52 46">
+<g fill="none" stroke="currentColor" stroke-width="2.3">
+<ellipse cx="26" cy="8" rx="14" ry="5.6" transform="rotate(-6 26 8)"/>
+<ellipse cx="26" cy="15.5" rx="19" ry="6.3" transform="rotate(-6 26 15.5)"/>
+<ellipse cx="26" cy="23.5" rx="24" ry="7" transform="rotate(-6 26 23.5)"/>
+<ellipse cx="26" cy="31" rx="21" ry="6.7" transform="rotate(-6 26 31)"/>
+<ellipse cx="26" cy="38" rx="14" ry="5" transform="rotate(-6 26 38)"/>
+</g></symbol>
+<symbol id="arrow" viewBox="0 0 28 24"><path d="M1 12h25M16 2l10 10-10 10" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+<path id="circle" d="M70 70m-54 0a54 54 0 1 1 108 0a54 54 0 1 1-108 0"/>
+</defs></svg>
+<main>
+<section class="hero" id="start">
+<div class="photos" aria-hidden="true"><img src="wheel.webp" class="live" fetchpriority="high" alt=""><img src="date.webp" alt=""><img src="paint.webp" alt=""></div>
+<header>
+<a href="#start" class="brand"><svg><use href="#pot"/></svg><span data-t="brand"></span></a>
+<nav id="links"><a href="#classes" data-t="classes"></a><a href="#shape" data-t="design"></a><a href="#about" data-t="about"></a></nav>
+<button class="book" data-t="book" data-book></button>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+</header>
+<div id="intro">
+<p class="label" data-t="label"></p>
+<div aria-live="polite" id="scene">
+<h1><span></span><em></em></h1>
+<p></p>
+</div>
+<a href="#classes" class="cta"><span data-t="explore"></span><svg><use href="#arrow"/></svg></a>
+</div>
+<div class="controls">
+<button id="prev"><svg><use href="#arrow"/></svg></button><button id="next"><svg><use href="#arrow"/></svg></button>
+<span id="number">01</span><span class="meter"></span><span>03</span>
+</div>
+<a href="#shape" class="stamp"><svg viewBox="0 0 140 140"><text><textPath href="#circle" textLength="338" data-t="seal"></textPath></text></svg><svg><use href="#pot"/></svg></a>
+</section>
+<section class="pad" id="classes">
+<p class="label" data-t="kostroma"></p>
+<h2 data-t="classes"></h2>
+<div id="list"></div>
+</section>
+<section id="shape">
+<div class="stage">
+<canvas width="1040" height="1000" role="img"></canvas>
+</div>
+<div class="panel">
+<p class="label" data-t="design"></p>
+<h2 data-t="form"></h2>
+<p class="desc" data-t="tip"></p>
+<div class="ranges">
+<label><span data-t="neck"></span><input type="range" min="14" max="86" value="34" id="neck"></label>
+<label><span data-t="body"></span><input type="range" min="55" max="100" value="81" id="body"></label>
+<label><span data-t="height"></span><input type="range" min="45" max="100" value="82" id="height"></label>
+</div>
+<div class="colors"><button aria-pressed="true"></button><button aria-pressed="false"></button><button aria-pressed="false"></button><button aria-pressed="false"></button><button id="reset" data-t="reset"></button></div>
+<button class="cta" id="save"><span data-t="save"></span><svg><use href="#arrow"/></svg></button>
+</div>
+</section>
+<section class="pad" id="about">
+<div><p class="label" data-t="about"></p>
+<h2 data-t="name"></h2>
+<p class="desc" data-t="story"></p>
+<details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+<details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+<details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+<button class="cta" data-book><span data-t="book"></span><svg><use href="#arrow"/></svg></button>
+</div>
+<img loading="lazy" src="shelf.webp" alt="">
+</section>
+</main>
+<footer><a href="#start" class="brand"><svg><use href="#pot"/></svg><span data-t="brand"></span></a><p data-t="demo"></p><a href="#start"><span data-t="up"></span> ↑</a></footer>
+<dialog>
+<button id="close">×</button>
+<p class="label" data-t="label"></p>
+<h2 data-t="book"></h2>
+<form>
+<label><span data-t="workshop"></span><select id="type"></select><span id="rate"></span></label>
+<div class="row"><label><span data-t="day"></span><select id="day"></select></label>
+<label><span data-t="people"></span><select id="people"></select></label></div>
+<fieldset><legend data-t="time"></legend><div class="slots"></div></fieldset>
+<div class="total"><span data-t="total"></span><strong aria-live="polite"></strong></div>
+<button class="cta" type="submit"><span data-t="confirm"></span><svg><use href="#arrow"/></svg></button>
+</form>
+<div id="result" hidden><p></p><button class="cta" data-t="edit"></button></div>
+<p class="notice" data-t="demo"></p>
+</dialog>
+</body></html>

@@ -8,10 +8,13 @@ en:{language:'Select language',copied:'Copied',title:'Independent digital studio
 }
 words.ru.vape='Вейп-шоп';words.ru.vapeDesc='Ночная Кострома под дождём. Выберите цвет неона, включите звук и посмотрите на город с высоты.'
 words.tr.vape='Vape Shop';words.tr.vapeDesc='Kostroma’da yağmurlu bir gece. Neon rengini seçin, sesi açın ve şehri yukarıdan görün.'
+words.ru.clay='Оборот';words.ru.clayDesc='Попробуйте виртуальный гончарный круг. Создайте вазу, подберите глазурь и сохраните эскиз перед выбором мастер-класса.'
+words.tr.clay='Oborot';words.tr.clayDesc='Sanal tornada vazona şekil ver, sır rengini seç ve taslağını kaydet. Ardından sana uygun bir seramik atölyesi bul.'
+const pottery='/demo/oborot/'
 const night='/demo/kostroma-vape/'
 const route=()=>location.pathname.replace(/index\.html$/,'')
-const project=()=>route()===night?'vape':'project'
-const experience=()=>project()==='vape'?night+'experience/index.html?lang='+lang():path+(lang()==='ru'?'index':lang())+'.html'
+const project=()=>route()===pottery?'clay':route()===night?'vape':'project'
+const experience=()=>project()!=='project'?route()+'experience/index.html?lang='+lang():path+(lang()==='ru'?'index':lang())+'.html'
 const lang=()=>document.documentElement.lang
 for(const el of all('[data-i]'))words.en[el.dataset.i]=el.textContent
 const w=key=>words[lang()][key]
@@ -74,7 +77,9 @@ function transitionTo(enter,source){
    const city=project()==='vape'
    viewer.classList.toggle('neon',city)
    cover.classList.toggle('neon',city)
-   $('#cover img').src=city?night+'experience/ronin-sm.webp':'/studio/v0-sm.webp'
+   const clay=project()==='clay'
+   cover.classList.toggle('clay',clay)
+   $('#cover img').src=clay?pottery+'experience/thumb.webp':city?night+'experience/ronin-sm.webp':'/studio/v0-sm.webp'
    home.inert=true
    viewer.hidden=false
    frame=document.createElement('iframe')
@@ -105,11 +110,11 @@ for(const el of all('.open'))el.onclick=e=>{
 $('#back').onclick=e=>{
  e.preventDefault()
  if(history.state?.fromStudio){history.back();return}
- const section=project()==='vape'?'#kostroma':'#work'; history.replaceState(null,'','/'+location.search+section)
+ const section=project()==='clay'?'#oborot':project()==='vape'?'#kostroma':'#work'; history.replaceState(null,'','/'+location.search+section)
  transitionTo(false)
  $(section).scrollIntoView({behavior:'instant'})
 }
-const inDemo=()=>[here,night].includes(route())
+const inDemo=()=>[here,night,pottery].includes(route())
 addEventListener('popstate',()=>transitionTo(inDemo()))
 if(inDemo())transitionTo(true)
 $('#copy').onclick=async()=>{
