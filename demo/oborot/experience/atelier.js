@@ -28,7 +28,7 @@ all('[data-t]').forEach(el=>el.textContent=copy[el.dataset.t])
 document.title=copy.brand+' · '+copy.label
 const money=n=>n.toLocaleString('ru-RU')+' ₽'
 const per=k=>k===1?t('за двоих','iki kişi','per pair'):t('за человека','kişi başı','per person')
-$('#list').innerHTML=workshops.map((item,k)=>`<article><button data-book="${k}"><div class="frame"><img loading="lazy" src="${item.img}.webp" alt=""><span>0${k+1}</span></div>
+$('#list').innerHTML=workshops.map((item,k)=>`<article><button data-book="${k}"><div class="frame"><img loading="lazy" src="${item.img}.webp?v=2" alt=""><span>0${k+1}</span></div>
 <h3>${item.name}<svg><use href="#arrow"/></svg></h3></button>
 <p class="meta">${item.duration} ${t('мин','dk','min')} · ${money(item.price)} ${per(k)}</p><p class="desc">${item.desc}</p>
 <button class="line" data-book="${k}">${copy.book} ↗</button></article>`).join('')
